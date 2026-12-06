@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Tern Browser — a sub-100KB Linux browser shell on WebKitGTK">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Ryth Browser — a sub-100KB Linux browser shell on WebKitGTK">
 <rect width="1280" height="640" fill="#0f1418"/>
 <rect x="0" y="0" width="8" height="640" fill="#ff7a4d"/>
-<text x="80" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="4" fill="#9aa4ac">TERN BROWSER / LINUX</text>
-<text x="76" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="160" font-weight="700" letter-spacing="-7" fill="#f4efe6">Tern</text>
+<text x="80" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="4" fill="#9aa4ac">RYTH BROWSER / LINUX</text>
+<text x="76" y="280" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="160" font-weight="700" letter-spacing="-7" fill="#f4efe6">Ryth</text>
 <text x="80" y="340" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="600" fill="#ff7a4d">Small bird. Big engine.</text>
 <text x="80" y="392" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="20" fill="#9aa4ac">A sub-100KB browser shell on the system WebKitGTK engine.</text>
 <line x1="80" y1="440" x2="720" y2="440" stroke="#263039"/>

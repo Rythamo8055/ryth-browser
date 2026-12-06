@@ -6,7 +6,7 @@ Run everything:
 ./tests/run.sh
 ```
 
-That builds Tern, then runs:
+That builds Ryth, then runs:
 
 | File | What it covers |
 |---|---|
@@ -28,5 +28,5 @@ podman rm -f xe2e
 Screenshots are written to `tests/artifacts/`, including `e2e-newtab.png`.
 
 The unit test compiles against the same Fedora 45 WebKitGTK headers as the app.
-It uses `localhost/tern-builder` if present, otherwise a throwaway `fedora:45`
+It uses `localhost/ryth-builder` if present, otherwise a throwaway `fedora:45`
 container.

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="52" viewBox="0 0 1000 52" role="img" aria-label="04 — THE FLIGHT PATH">
 <text x="0" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="2.4" fill="#c24a20">04</text>
 <text x="38" y="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="2.4" fill="#12171c">THE FLIGHT PATH</text>
-<text x="1000" y="14" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="2.2" fill="#6e6a62">TERN BROWSER / LINUX</text>
+<text x="1000" y="14" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="2.2" fill="#6e6a62">RYTH BROWSER / LINUX</text>
 <path d="M0 32 C 64 29, 128 35, 192 32 S 320 29, 384 32 S 512 35, 576 32 S 704 29, 768 32 S 896 35, 960 32 S 992 29, 1000 32" fill="none" stroke="#ddd2c4" stroke-width="1"/>
 <path d="M0 32 C 28 29, 56 35, 84 32 S 104 29, 112 32" fill="none" stroke="#c24a20" stroke-width="2"/>
 </svg>

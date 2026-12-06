@@ -62,13 +62,13 @@ say "Xvfb $DISPLAY_NUM ready"
 
 # App
 DISPLAY="$DISPLAY_NUM" GDK_BACKEND=x11 LIBGL_ALWAYS_SOFTWARE=1 \
-    WEBKIT_DISABLE_DMABUF_RENDERER=1 TERN_PRINT_XID=1 \
-    ./tern >/tmp/tern-e2e-app.log 2>&1 &
+    WEBKIT_DISABLE_DMABUF_RENDERER=1 RYTH_PRINT_XID=1 \
+    ./ryth >/tmp/ryth-e2e-app.log 2>&1 &
 app_pid=$!
 sleep 4
-xid=$(sed -n 's/^XID=//p' /tmp/tern-e2e-app.log | head -1)
+xid=$(sed -n 's/^XID=//p' /tmp/ryth-e2e-app.log | head -1)
 if [ -n "$xid" ]; then ok "app window $xid"; else bad "app did not create a window"; exit 1; fi
-if wait_title "Tern"; then ok "Tern start page"; else bad "Tern start page ($(title))"; fi
+if wait_title "Ryth"; then ok "Ryth start page"; else bad "Ryth start page ($(title))"; fi
 DISPLAY="$DISPLAY_NUM" import -window "$xid" "$ART/e2e-newtab.png" 2>/dev/null || true
 
 # 1. Navigate
@@ -109,7 +109,7 @@ xdo mousemove 1130 36 click 1
 # 6. Settings dialog
 navigate ":settings"
 sleep 1
-dlg=$(xdo search --name '^Tern Settings$' 2>/dev/null | head -1)
+dlg=$(xdo search --name '^Ryth Settings$' 2>/dev/null | head -1)
 if [ -n "$dlg" ]; then
     ok "settings dialog opens"
     DISPLAY="$DISPLAY_NUM" import -window "$dlg" "$ART/e2e-settings.png" 2>/dev/null || true

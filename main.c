@@ -1,5 +1,5 @@
 /*
- * Tern — a small Search-like Linux browser shell.
+ * Ryth — a small Search-like Linux browser shell.
  *
  * System engine: WebKitGTK 4.1 (shared runtime). Our binary is the UI,
  * tabs, reader, adblock, history, bookmarks, downloads and commands.
@@ -18,9 +18,9 @@
 #include <time.h>
 #include <glib/gstdio.h>
 
-#define APP_ID "io.rythamo.tern"
-#define APP_NAME "Tern"
-#define APP_SLUG "tern"
+#define APP_ID "io.rythamo.ryth"
+#define APP_NAME "Ryth"
+#define APP_SLUG "ryth"
 #define LEGACY_SLUG "1mb-webview"
 
 typedef struct {
@@ -141,10 +141,10 @@ static void copy_if_missing(const char *src, const char *dst) {
     }
 }
 
-static void migrate_file_set(const char *base, const char *const *files,
-                             guint n_files) {
+static void migrate_file_set(const char *base, const char *old_slug,
+                             const char *const *files, guint n_files) {
     char *new_dir = g_build_filename(base, APP_SLUG, NULL);
-    char *old_dir = g_build_filename(base, LEGACY_SLUG, NULL);
+    char *old_dir = g_build_filename(base, old_slug, NULL);
     g_mkdir_with_parents(new_dir, 0700);
     for (guint i = 0; i < n_files; i++) {
         char *src = g_build_filename(old_dir, files[i], NULL);
@@ -160,9 +160,13 @@ static void migrate_file_set(const char *base, const char *const *files,
 static void migrate_legacy(void) {
     static const char *config_files[] = { "settings.ini", "site-rules.ini" };
     static const char *data_files[] = { "history.tsv", "bookmarks.tsv" };
-    migrate_file_set(g_get_user_config_dir(), config_files,
+    migrate_file_set(g_get_user_config_dir(), "tern", config_files,
                      G_N_ELEMENTS(config_files));
-    migrate_file_set(g_get_user_data_dir(), data_files,
+    migrate_file_set(g_get_user_config_dir(), LEGACY_SLUG, config_files,
+                     G_N_ELEMENTS(config_files));
+    migrate_file_set(g_get_user_data_dir(), "tern", data_files,
+                     G_N_ELEMENTS(data_files));
+    migrate_file_set(g_get_user_data_dir(), LEGACY_SLUG, data_files,
                      G_N_ELEMENTS(data_files));
 }
 
@@ -206,6 +210,7 @@ static char *replace_all(const char *s, const char *old, const char *new) {
 
 static gboolean is_newtab(const char *url) {
     return url && (!strcmp(url, "about:newtab") ||
+                   !strcmp(url, "ryth:newtab") ||
                    !strcmp(url, "tern:newtab") ||
                    !strcmp(url, "1mb:newtab"));
 }
@@ -274,7 +279,7 @@ static void settings_load(void) {
         char *spaces = g_key_file_get_string(kf, "ui", "spaces", NULL);
         if (se) { g_free(app.search_engine); app.search_engine = se; }
         if (home) {
-            if (!strcmp(home, "1mb:newtab")) {
+            if (!strcmp(home, "1mb:newtab") || !strcmp(home, "tern:newtab")) {
                 g_free(home);
                 home = g_strdup("about:newtab");
             }
@@ -495,8 +500,8 @@ static void apply_page_css(Tab *t, WebKitWebView *v) {
     if (css->len) {
         char *b64 = g_base64_encode((const guchar *)css->str, css->len);
         char *js = g_strdup_printf(
-            "(function(){var s=document.getElementById('__tern_style');"
-            "if(!s){s=document.createElement('style');s.id='__tern_style';"
+            "(function(){var s=document.getElementById('__ryth_style');"
+            "if(!s){s=document.createElement('style');s.id='__ryth_style';"
             "(document.head||document.documentElement).appendChild(s);}"
             "s.textContent=atob('%s');})();", b64);
         webkit_web_view_evaluate_javascript(v, js, -1, NULL, NULL, NULL, NULL, NULL);
@@ -556,7 +561,7 @@ static const char *YT_BLOCK_JS =
     "})();";
 
 static const char *YT_SKIP_JS =
-    "(function(){if(window.__ternYtSkip)return;window.__ternYtSkip=true;"
+    "(function(){if(window.__rythYtSkip)return;window.__rythYtSkip=true;"
     "setInterval(function(){"
     "var p=document.querySelector('.ad-showing');"
     "var v=document.querySelector('video');"
@@ -1017,12 +1022,23 @@ static Space *space_new(const char *name, const char *color) {
                      G_CALLBACK(on_switch_page), NULL);
     if (!app.spaces) app.spaces = g_ptr_array_new();
     g_ptr_array_add(app.spaces, s);
+    gtk_notebook_set_show_tabs(GTK_NOTEBOOK(s->notebook), !app.sidebar_on);
     if (app.stack) {
         char *id = g_strdup_printf("space-%u", app.spaces->len);
         gtk_stack_add_named(GTK_STACK(app.stack), s->notebook, id);
         g_free(id);
     }
     return s;
+}
+
+static void sync_notebook_tabs(void) {
+    if (!app.spaces) return;
+    for (guint i = 0; i < app.spaces->len; i++) {
+        Space *s = g_ptr_array_index(app.spaces, i);
+        if (s && s->notebook)
+            gtk_notebook_set_show_tabs(GTK_NOTEBOOK(s->notebook),
+                                       !app.sidebar_on);
+    }
 }
 
 static void space_update_button(void) {
@@ -1043,6 +1059,7 @@ static void space_switch(int index) {
     Space *s = g_ptr_array_index(app.spaces, index);
     app.active_space = index;
     app.notebook = s->notebook;
+    sync_notebook_tabs();
     if (app.stack) gtk_stack_set_visible_child(GTK_STACK(app.stack), s->notebook);
 
     for (guint i = 0; i < app.tabs->len; i++) {
@@ -1190,8 +1207,8 @@ static char *normalize_url(const char *input) {
     while (g_ascii_isspace(*input)) input++;
     if (!*input) return g_strdup("about:newtab");
 
-    if (!strcmp(input, "tern:newtab") || !strcmp(input, "1mb:newtab") ||
-        !strcmp(input, "about:newtab"))
+    if (!strcmp(input, "ryth:newtab") || !strcmp(input, "tern:newtab") ||
+        !strcmp(input, "1mb:newtab") || !strcmp(input, "about:newtab"))
         return g_strdup("about:newtab");
 
     if (input[0] == ':' && run_command(input)) return NULL;
@@ -1237,7 +1254,7 @@ static char *normalize_url(const char *input) {
 }
 
 static const char *NEWTAB_HTML =
-    "<!doctype html><html><head><meta charset='utf-8'><title>Tern</title>"
+    "<!doctype html><html><head><meta charset='utf-8'><title>Ryth</title>"
     "<style>"
     "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;"
     "align-items:center;justify-content:center;background:#151519;color:#f4efe6;"
@@ -1263,7 +1280,7 @@ static const char *NEWTAB_HTML =
     "stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'>"
     "<path d='M5 29c12 0 21-6 27-18 6 12 15 18 27 18'/>"
     "<path d='M32 11v25'/><path d='M32 36l-8 8M32 36l8 8'/></svg>"
-    "<span class='name'>TERN</span></div>"
+    "<span class='name'>RYTH</span></div>"
     "<h1>Small bird.<br>Big engine.</h1>"
     "<p>A sub-100KB browser shell for Linux. Search or type an address.<br>"
     "Try !w, !gh, !yt, !g.</p>"
@@ -1277,7 +1294,7 @@ static const char *NEWTAB_HTML =
     "<a href='https://en.wikipedia.org/'>Wikipedia</a>"
     "<a href='https://news.ycombinator.com/'>Hacker News</a>"
     "<a href='https://github.com/'>GitHub</a>"
-    "<a href='https://github.com/Rythamo8055/tern-browser'>Source</a>"
+    "<a href='https://github.com/Rythamo8055/ryth-browser'>Source</a>"
     "</div><p class='foot'>WEBKITGTK 4.1 &nbsp;·&nbsp; LINUX &nbsp;·&nbsp; "
     "SUB-100KB SHELL</p></main></body></html>";
 
@@ -1332,7 +1349,7 @@ static void on_load_changed(WebKitWebView *v, WebKitLoadEvent ev, gpointer data)
             if (v == t->view) {
                 apply_page_css(t, v);
                 maybe_youtube_adskip(t);
-                if (g_getenv("TERN_AUTOPLAY")) {
+                if (g_getenv("RYTH_AUTOPLAY")) {
                     webkit_web_view_evaluate_javascript(v,
                         "var q=document.querySelector('video');"
                         "if(q){q.muted=true;q.play().catch(function(){});}",
@@ -1754,7 +1771,7 @@ static void on_sidebar_toggled(GtkToggleButton *b, gpointer data) {
     (void)data;
     app.sidebar_on = gtk_toggle_button_get_active(b);
     gtk_revealer_set_reveal_child(GTK_REVEALER(app.sidebar_revealer), app.sidebar_on);
-    gtk_notebook_set_show_tabs(GTK_NOTEBOOK(app.notebook), !app.sidebar_on);
+    sync_notebook_tabs();
     settings_save();
 }
 
@@ -1777,7 +1794,7 @@ static void on_engine_changed(GtkComboBox *combo, gpointer data) {
 
 static void show_settings(void) {
     GtkWidget *dlg = gtk_dialog_new_with_buttons(
-        "Tern Settings", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
+        "Ryth Settings", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
         "Close", GTK_RESPONSE_CLOSE, NULL);
     GtkWidget *box = gtk_dialog_get_content_area(GTK_DIALOG(dlg));
     GtkWidget *grid = gtk_grid_new();
@@ -1829,14 +1846,14 @@ static void show_settings(void) {
 
 static void show_about(void) {
     GtkWidget *dlg = gtk_dialog_new_with_buttons(
-        "About Tern", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
+        "About Ryth", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
         "Close", GTK_RESPONSE_CLOSE, NULL);
     GtkWidget *box = gtk_dialog_get_content_area(GTK_DIALOG(dlg));
     gtk_container_set_border_width(GTK_CONTAINER(box), 24);
 
     GtkWidget *name = gtk_label_new(NULL);
     gtk_label_set_markup(GTK_LABEL(name),
-                         "<span size='xx-large' weight='bold'>Tern</span>");
+                         "<span size='xx-large' weight='bold'>Ryth</span>");
     GtkWidget *tag = gtk_label_new("Small bird. Big engine.");
     GtkWidget *desc = gtk_label_new(
         "A sub-100KB browser shell for Linux.\n"
@@ -1871,7 +1888,7 @@ static void on_sidebar_toggle_btn(GtkButton *b, gpointer d) {
     app.sidebar_on = !app.sidebar_on;
     gtk_revealer_set_reveal_child(GTK_REVEALER(app.sidebar_revealer),
                                   app.sidebar_on);
-    gtk_notebook_set_show_tabs(GTK_NOTEBOOK(app.notebook), !app.sidebar_on);
+    sync_notebook_tabs();
     if (app.floating_toggle)
         gtk_widget_set_visible(app.floating_toggle, !app.sidebar_on);
     settings_save();
@@ -2079,7 +2096,7 @@ static void on_menu(GtkButton *button, gpointer data) {
         { "Toggle dark mode", G_CALLBACK(on_toggle_dark) },
         { "Toggle sidebar", G_CALLBACK(on_sidebar_toggle_btn) },
         { "Settings", G_CALLBACK(on_settings_clicked) },
-        { "About Tern", G_CALLBACK(on_about_clicked) },
+        { "About Ryth", G_CALLBACK(on_about_clicked) },
         { "Quit", G_CALLBACK(on_quit_clicked) },
     };
 
@@ -2104,10 +2121,10 @@ static void set_window_icon(void) {
     char *exe = g_file_read_link("/proc/self/exe", NULL);
     if (!exe) return;
     char *dir = g_path_get_dirname(exe);
-    char *path = g_build_filename(dir, "assets", "tern.svg", NULL);
+    char *path = g_build_filename(dir, "assets", "ryth.svg", NULL);
     if (!g_file_test(path, G_FILE_TEST_EXISTS)) {
         g_free(path);
-        path = g_build_filename(dir, "tern.svg", NULL);
+        path = g_build_filename(dir, "ryth.svg", NULL);
     }
     if (g_file_test(path, G_FILE_TEST_EXISTS))
         gtk_window_set_default_icon_from_file(path, NULL);
@@ -2149,9 +2166,9 @@ static void activate(GtkApplication *gapp, gpointer data) {
                                 "brand-dot");
     GtkWidget *brand = gtk_label_new(NULL);
     gtk_label_set_markup(GTK_LABEL(brand),
-                         "<span letter_spacing='1200'>TERN</span>");
+                         "<span letter_spacing='1200'>RYTH</span>");
     gtk_style_context_add_class(gtk_widget_get_style_context(brand), "brand");
-    gtk_widget_set_tooltip_text(brand, "Tern — small bird. Big engine.");
+    gtk_widget_set_tooltip_text(brand, "Ryth — small bird. Big engine.");
 
     GtkWidget *new_tab_btn = gtk_button_new_with_label("＋");
     app.sidebar_toggle = gtk_button_new_with_label("«");
@@ -2420,14 +2437,14 @@ static void activate(GtkApplication *gapp, gpointer data) {
     gtk_revealer_set_reveal_child(GTK_REVEALER(app.find_revealer), FALSE);
     gtk_revealer_set_reveal_child(GTK_REVEALER(app.sidebar_revealer),
                                   app.sidebar_on);
-    gtk_notebook_set_show_tabs(GTK_NOTEBOOK(app.notebook), !app.sidebar_on);
+    sync_notebook_tabs();
 
     space_switch(start_space);
 
-    if (g_getenv("TERN_ONTOP"))
+    if (g_getenv("RYTH_ONTOP"))
         gtk_window_set_keep_above(GTK_WINDOW(app.window), TRUE);
 #ifdef GDK_WINDOWING_X11
-    if (g_getenv("TERN_PRINT_XID")) {
+    if (g_getenv("RYTH_PRINT_XID")) {
         GdkWindow *gw = gtk_widget_get_window(app.window);
         if (gw) g_print("XID=%lu\n", (unsigned long)gdk_x11_window_get_xid(gw));
     }
@@ -2442,18 +2459,18 @@ static void activate(GtkApplication *gapp, gpointer data) {
         app.start_url = NULL;
     }
     gtk_window_present(GTK_WINDOW(app.window));
-    if (g_getenv("TERN_NEW_SPACE")) g_idle_add(new_space_idle, NULL);
-    if (g_getenv("TERN_CLOSE_TAB")) {
+    if (g_getenv("RYTH_NEW_SPACE")) g_idle_add(new_space_idle, NULL);
+    if (g_getenv("RYTH_CLOSE_TAB")) {
         tab_new("https://example.com/", FALSE);
         g_timeout_add(5000, close_tab_idle, NULL);
     }
-    if (g_getenv("TERN_SPLIT")) {
+    if (g_getenv("RYTH_SPLIT")) {
         g_timeout_add(2500, split_idle, NULL);
-        if (g_getenv("TERN_SPLIT_OFF"))
+        if (g_getenv("RYTH_SPLIT_OFF"))
             g_timeout_add(6000, split_off_idle, NULL);
     }
-    if (g_getenv("TERN_QUIT")) {
-        int ms = g_getenv("TERN_CLOSE_TAB") ? 7000 : 4000;
+    if (g_getenv("RYTH_QUIT")) {
+        int ms = g_getenv("RYTH_CLOSE_TAB") ? 7000 : 4000;
         g_timeout_add(ms, quit_idle, NULL);
     }
 }

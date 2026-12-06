@@ -1,14 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=2">
-  <img src="assets/hero-light.svg?v=2" alt="Tern Browser — a sub-100KB browser shell for Linux" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=3">
+  <img src="assets/hero-light.svg?v=3" alt="Ryth Browser — a sub-100KB browser shell for Linux" width="100%">
 </picture>
 
 <sub>
-<a href="https://github.com/Rythamo8055/tern-browser">Repository</a>
+<a href="https://github.com/Rythamo8055/ryth-browser">Repository</a>
 &nbsp;·&nbsp;
-<a href="https://github.com/Rythamo8055/tern-browser/releases">Release</a>
+<a href="https://github.com/Rythamo8055/ryth-browser/releases">Release</a>
 &nbsp;·&nbsp;
 <a href="tests/README.md">Tests</a>
 &nbsp;·&nbsp;
@@ -17,22 +17,24 @@
 
 </div>
 
-# Tern Browser — a tiny Linux browser shell
+# Ryth Browser — a tiny Linux browser shell
 
 **Small bird. Big engine. No Chromium. No Electron.**
 
-Tern Browser is a minimal, lightweight Linux desktop browser with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
+Ryth Browser is a minimal, lightweight Linux desktop browser with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
 
-Tern Browser is a tiny alternative to Chromium-based browsers and Electron apps for Linux. The sidebar-first layout is inspired by Arc and Search Browser, without the bundled runtime.
+Ryth Browser is a tiny alternative to Chromium-based browsers and Electron apps for Linux. The sidebar-first layout is inspired by Arc and Search Browser, without the bundled runtime.
+
+Ryth is the shortform; the tern stays as the mascot.
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Tern Linux browser start page with sidebar tabs, spaces, search and a coral accent" width="100%">
+  <img src="assets/screenshot.png?v=3" alt="Ryth Linux browser start page with sidebar tabs, spaces, search and a coral accent" width="100%">
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
-    <img src="assets/features-light.svg" alt="Tern features: tabs and spaces, split view, reader and ad blocking, 69,984 bytes" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg?v=3">
+    <img src="assets/features-light.svg?v=3" alt="Ryth features: tabs and spaces, split view, reader and ad blocking, 69,984 bytes" width="100%">
   </picture>
 </p>
 
@@ -40,15 +42,15 @@ Tern Browser is a tiny alternative to Chromium-based browsers and Electron apps 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-shell-dark.svg?v=2">
-    <img src="assets/section-shell-light.svg?v=2" alt="01 — The shell" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-shell-dark.svg?v=3">
+    <img src="assets/section-shell-light.svg?v=3" alt="01 — The shell" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/shell-dark.svg">
-    <img src="assets/shell-light.svg" alt="Tern feature map: vertical tabs, spaces, split view, reader mode and ad blocking" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/shell-dark.svg?v=3">
+    <img src="assets/shell-light.svg?v=3" alt="Ryth feature map: vertical tabs, spaces, split view, reader mode and ad blocking" width="100%">
   </picture>
 </p>
 
@@ -66,15 +68,15 @@ Tern Browser is a tiny alternative to Chromium-based browsers and Electron apps 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-telemetry-dark.svg?v=2">
-    <img src="assets/section-telemetry-light.svg?v=2" alt="02 — Telemetry" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-telemetry-dark.svg?v=3">
+    <img src="assets/section-telemetry-light.svg?v=3" alt="02 — Telemetry" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg">
-    <img src="assets/telemetry-light.svg" alt="Tern telemetry: 69,984-byte binary, 36 tests, 2,476 lines of C, zero bundled engines" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=3">
+    <img src="assets/telemetry-light.svg?v=3" alt="Ryth telemetry: 69,984-byte binary, 36 tests, 2,493 lines of C, zero bundled engines" width="100%">
   </picture>
 </p>
 
@@ -84,26 +86,26 @@ The numbers are part of the design:
 
 - **69,984 B** stripped binary — **69.98%** of the 100,000-byte budget, with **30,016 B** of headroom.
 - **36 tests** — 4 smoke, 23 unit, 9 end-to-end.
-- **2,476 lines of C** in one `main.c`; **333 lines of tests**.
+- **2,493 lines of C** in one `main.c`; **333 lines of tests**.
 - **0 bundled engines**, **0 Chromium**, **0 Electron**; **1 shared WebKitGTK 4.1** runtime.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-engine-dark.svg?v=2">
-    <img src="assets/section-engine-light.svg?v=2" alt="03 — The engine" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-engine-dark.svg?v=3">
+    <img src="assets/section-engine-light.svg?v=3" alt="03 — The engine" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/engine-dark.svg">
-    <img src="assets/engine-light.svg" alt="Tern architecture: a 69,984-byte shell on the shared WebKitGTK 4.1 engine, with no Chromium and no Electron" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/engine-dark.svg?v=3">
+    <img src="assets/engine-light.svg?v=3" alt="Ryth architecture: a 69,984-byte shell on the shared WebKitGTK 4.1 engine, with no Chromium and no Electron" width="100%">
   </picture>
 </p>
 
 ## How it stays tiny
 
-- **Shared engine.** `libwebkit2gtk-4.1.so.0` is already on the machine (~97MB installed); Tern does not bundle it.
+- **Shared engine.** `libwebkit2gtk-4.1.so.0` is already on the machine (~97MB installed); Ryth does not bundle it.
 - **One C file.** The UI, tabs, spaces, reader, history, bookmarks, downloads and adblock glue live in `main.c`.
 - **Size flags.** `-Os`, LTO, section GC, stripped symbols and removed notes.
 - **External filter data.** Adblock rules live in `adblock.json`, not in the binary.
@@ -111,14 +113,14 @@ The numbers are part of the design:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-flight-dark.svg?v=2">
-    <img src="assets/section-flight-light.svg?v=2" alt="04 — The flight path" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-flight-dark.svg?v=3">
+    <img src="assets/section-flight-light.svg?v=3" alt="04 — The flight path" width="100%">
   </picture>
 </p>
 
 ## Install
 
-Tern needs WebKitGTK 4.1 and GTK3. Some older Debian/Ubuntu releases only
+Ryth needs WebKitGTK 4.1 and GTK3. Some older Debian/Ubuntu releases only
 package WebKitGTK 4.0; use a release with 4.1 or build the engine.
 
 **Fedora**
@@ -142,12 +144,12 @@ sudo pacman -S webkit2gtk-4.1 gtk3
 Clone and run:
 
 ```bash
-git clone https://github.com/Rythamo8055/tern-browser.git
-cd tern-browser
+git clone https://github.com/Rythamo8055/ryth-browser.git
+cd ryth-browser
 ./run.sh
 ```
 
-`./run.sh` opens the Tern start page. Pass any start URL:
+`./run.sh` opens the Ryth start page. Pass any start URL:
 
 ```bash
 ./run.sh https://example.com
@@ -155,7 +157,7 @@ cd tern-browser
 
 ## Build
 
-Tern is one C file. Native build:
+Ryth is one C file. Native build:
 
 ```bash
 make
@@ -167,7 +169,7 @@ Container build against Fedora 45 WebKitGTK headers:
 ./build.sh
 ```
 
-Both produce `./tern`. Build dependencies:
+Both produce `./ryth`. Build dependencies:
 
 ```bash
 # Fedora
@@ -185,14 +187,14 @@ sudo pacman -S base-devel webkit2gtk-4.1 gtk3
 Optional install for an app-menu entry and icon:
 
 ```bash
-install -Dm755 tern ~/.local/bin/tern
-install -Dm644 assets/tern.svg ~/.local/bin/tern.svg
-install -Dm644 assets/tern.svg ~/.local/share/icons/hicolor/scalable/apps/tern.svg
-install -Dm644 tern.desktop ~/.local/share/applications/tern.desktop
+install -Dm755 ryth ~/.local/bin/ryth
+install -Dm644 assets/ryth.svg ~/.local/bin/ryth.svg
+install -Dm644 assets/ryth.svg ~/.local/share/icons/hicolor/scalable/apps/ryth.svg
+install -Dm644 ryth.desktop ~/.local/share/applications/ryth.desktop
 update-desktop-database ~/.local/share/applications 2>/dev/null || true
 ```
 
-Make sure `~/.local/bin` is in your `PATH`, then launch **Tern** from your app menu or run `tern`.
+Make sure `~/.local/bin` is in your `PATH`, then launch **Ryth** from your app menu or run `ryth`.
 
 ## Keyboard shortcuts
 
@@ -219,47 +221,47 @@ Make sure `~/.local/bin` is in your `PATH`, then launch **Tern** from your app m
 | `:history` | Open history |
 | `:bookmarks` | Open bookmarks |
 | `:downloads` | Open downloads |
-| `:settings` | Open Tern Settings |
+| `:settings` | Open Ryth Settings |
 | `:dark` / `:light` | Switch theme |
 | `:newtab` | New tab |
 | `:private` | New private tab |
-| `:quit` | Quit Tern |
+| `:quit` | Quit Ryth |
 
 Address shortcuts: `!w` Wikipedia, `!gh` GitHub, `!yt` YouTube, `!g` Google, `!ddg` DuckDuckGo.
 
 ## FAQ
 
-### Is Tern a Chromium browser?
+### Is Ryth a Chromium browser?
 
-No. Tern is a C/GTK3 shell on the system **WebKitGTK 4.1** engine. It does not bundle Chromium or Electron. If you want a lightweight Chrome alternative on Linux without a bundled engine, Tern is aimed at that gap.
+No. Ryth is a C/GTK3 shell on the system **WebKitGTK 4.1** engine. It does not bundle Chromium or Electron. If you want a lightweight Chrome alternative on Linux without a bundled engine, Ryth is aimed at that gap.
 
-### Is Tern an Arc browser alternative?
+### Is Ryth an Arc browser alternative?
 
-It shares the sidebar-first layout, spaces and split view, but Tern is a Linux-only C/GTK shell on WebKitGTK — not a Chromium-based Arc clone.
+It shares the sidebar-first layout, spaces and split view, but Ryth is a Linux-only C/GTK shell on WebKitGTK — not a Chromium-based Arc clone.
 
 ### Why is the binary only 69,984 bytes?
 
 The engine is shared, not bundled. The app is one C file built with `-Os`, LTO and section GC, then stripped. Adblock data is external.
 
-### Does Tern block ads like uBlock Origin?
+### Does Ryth block ads like uBlock Origin?
 
 No. It uses WebKit request/cosmetic filters plus a YouTube player-response scriptlet. It is best-effort; stitched video ads can remain. The start page links to an Invidious fallback for YouTube.
 
-### Does Tern work on Windows or macOS?
+### Does Ryth work on Windows or macOS?
 
-No. Tern targets Linux with GTK3 and WebKitGTK 4.1.
+No. Ryth targets Linux with GTK3 and WebKitGTK 4.1.
 
-### Does Tern support Chrome extensions?
+### Does Ryth support Chrome extensions?
 
 No. It is a WebKitGTK browser, not Chromium.
 
-### Is Tern private?
+### Is Ryth private?
 
-Private tabs use an ephemeral WebKit context. History, bookmarks and downloads stay local, and Tern has no telemetry.
+Private tabs use an ephemeral WebKit context. History, bookmarks and downloads stay local, and Ryth has no telemetry.
 
-### Is Tern good for old or low-RAM Linux machines?
+### Is Ryth good for old or low-RAM Linux machines?
 
-Tern adds almost no runtime of its own, but WebKitGTK still uses memory. It is a lightweight shell, not a replacement for the engine.
+Ryth adds almost no runtime of its own, but WebKitGTK still uses memory. It is a lightweight shell, not a replacement for the engine.
 
 ## Limits
 
@@ -270,14 +272,14 @@ Tern adds almost no runtime of its own, but WebKitGTK still uses memory. It is a
 
 ## Contributing
 
-Issues and PRs are welcome. If Tern is useful, a star helps more Linux users find it.
+Issues and PRs are welcome. If Ryth is useful, a star helps more Linux users find it.
 
-<sub>Upgrading from 1MB WebView? Tern copies the old config, history and bookmarks into `~/.config/tern` and `~/.local/share/tern` on first launch.</sub>
+<sub>Upgrading from 1MB WebView or Tern? Ryth copies the old config, history and bookmarks into `~/.config/ryth` and `~/.local/share/ryth` on first launch.</sub>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=2">
-    <img src="assets/footer-light.svg?v=2" alt="Tern Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=3">
+    <img src="assets/footer-light.svg?v=3" alt="Ryth Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
   </picture>
 </p>
 

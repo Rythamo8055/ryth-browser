@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Tern. Optional first argument is the start URL.
+# Run Ryth. Optional first argument is the start URL.
 set -euo pipefail
 
 # The Intel VA-API / GStreamer stack prints informational probe lines while
@@ -9,4 +9,4 @@ export GST_DEBUG=0
 export GST_DEBUG_NO_COLOR=1
 
 cd "$(dirname "$0")"
-exec ./tern "$@"
+exec ./ryth "$@"

@@ -7,14 +7,14 @@ rc=0
 say() { printf '\n=== %s ===\n' "$*"; }
 
 say "build"
-./build.sh >/tmp/tern-build.log 2>&1 || { echo "build failed"; tail -20 /tmp/tern-build.log; exit 1; }
-tail -1 /tmp/tern-build.log
+./build.sh >/tmp/ryth-build.log 2>&1 || { echo "build failed"; tail -20 /tmp/ryth-build.log; exit 1; }
+tail -1 /tmp/ryth-build.log
 
 say "smoke"
 ./tests/smoke.sh || rc=1
 
 say "unit"
-IMAGE=localhost/tern-builder
+IMAGE=localhost/ryth-builder
 podman image exists "$IMAGE" >/dev/null 2>&1 || IMAGE=fedora:45
 podman run --rm --userns=keep-id -v "$PWD:/w:Z" -w /w "$IMAGE" \
     bash -c 'if ! command -v gcc >/dev/null 2>&1; then
@@ -22,7 +22,7 @@ podman run --rm --userns=keep-id -v "$PWD:/w:Z" -w /w "$IMAGE" \
              fi
              gcc -std=gnu11 -O1 -Wall -Wextra tests/test_unit.c -o tests/test_unit \
                  $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.1) -lm' \
-    >/tmp/tern-unit-build.log 2>&1 || { echo "unit build failed"; cat /tmp/tern-unit-build.log; exit 1; }
+    >/tmp/ryth-unit-build.log 2>&1 || { echo "unit build failed"; cat /tmp/ryth-unit-build.log; exit 1; }
 ./tests/test_unit || rc=1
 
 say "e2e"
