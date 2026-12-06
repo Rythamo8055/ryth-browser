@@ -1,5 +1,5 @@
 /*
- * 1MB WebView v2 — a small Search-like Linux browser shell.
+ * Tern — a small Search-like Linux browser shell.
  *
  * System engine: WebKitGTK 4.1 (shared runtime). Our binary is the UI,
  * tabs, reader, adblock, history, bookmarks, downloads and commands.
@@ -18,7 +18,10 @@
 #include <time.h>
 #include <glib/gstdio.h>
 
-#define APP_ID "io.rythamo.webview"
+#define APP_ID "io.rythamo.tern"
+#define APP_NAME "Tern"
+#define APP_SLUG "tern"
+#define LEGACY_SLUG "1mb-webview"
 
 typedef struct {
     GtkWidget *page;          /* GtkPaned */
@@ -126,8 +129,45 @@ static void on_settings_clicked(GtkButton *b, gpointer d);
 /* paths and small helpers                                            */
 /* ------------------------------------------------------------------ */
 
+static void copy_if_missing(const char *src, const char *dst) {
+    if (g_file_test(dst, G_FILE_TEST_EXISTS) ||
+        !g_file_test(src, G_FILE_TEST_IS_REGULAR))
+        return;
+    char *data = NULL;
+    gsize len = 0;
+    if (g_file_get_contents(src, &data, &len, NULL)) {
+        g_file_set_contents(dst, data, (gssize)len, NULL);
+        g_free(data);
+    }
+}
+
+static void migrate_file_set(const char *base, const char *const *files,
+                             guint n_files) {
+    char *new_dir = g_build_filename(base, APP_SLUG, NULL);
+    char *old_dir = g_build_filename(base, LEGACY_SLUG, NULL);
+    g_mkdir_with_parents(new_dir, 0700);
+    for (guint i = 0; i < n_files; i++) {
+        char *src = g_build_filename(old_dir, files[i], NULL);
+        char *dst = g_build_filename(new_dir, files[i], NULL);
+        copy_if_missing(src, dst);
+        g_free(src);
+        g_free(dst);
+    }
+    g_free(new_dir);
+    g_free(old_dir);
+}
+
+static void migrate_legacy(void) {
+    static const char *config_files[] = { "settings.ini", "site-rules.ini" };
+    static const char *data_files[] = { "history.tsv", "bookmarks.tsv" };
+    migrate_file_set(g_get_user_config_dir(), config_files,
+                     G_N_ELEMENTS(config_files));
+    migrate_file_set(g_get_user_data_dir(), data_files,
+                     G_N_ELEMENTS(data_files));
+}
+
 static char *data_file(const char *name) {
-    char *dir = g_build_filename(g_get_user_data_dir(), "1mb-webview", NULL);
+    char *dir = g_build_filename(g_get_user_data_dir(), APP_SLUG, NULL);
     g_mkdir_with_parents(dir, 0700);
     char *path = g_build_filename(dir, name, NULL);
     g_free(dir);
@@ -135,7 +175,7 @@ static char *data_file(const char *name) {
 }
 
 static char *config_file(const char *name) {
-    char *dir = g_build_filename(g_get_user_config_dir(), "1mb-webview", NULL);
+    char *dir = g_build_filename(g_get_user_config_dir(), APP_SLUG, NULL);
     g_mkdir_with_parents(dir, 0700);
     char *path = g_build_filename(dir, name, NULL);
     g_free(dir);
@@ -156,8 +196,18 @@ static void sanitize_tsv(char *s) {
     for (; *s; s++) if (*s == '\t' || *s == '\n' || *s == '\r') *s = ' ';
 }
 
+static char *replace_all(const char *s, const char *old, const char *new) {
+    if (!s) return NULL;
+    gchar **parts = g_strsplit(s, old, -1);
+    char *out = g_strjoinv(new, parts);
+    g_strfreev(parts);
+    return out;
+}
+
 static gboolean is_newtab(const char *url) {
-    return url && (!strcmp(url, "about:newtab") || !strcmp(url, "1mb:newtab"));
+    return url && (!strcmp(url, "about:newtab") ||
+                   !strcmp(url, "tern:newtab") ||
+                   !strcmp(url, "1mb:newtab"));
 }
 
 /* ------------------------------------------------------------------ */
@@ -223,8 +273,20 @@ static void settings_load(void) {
         char *home = g_key_file_get_string(kf, "ui", "home", NULL);
         char *spaces = g_key_file_get_string(kf, "ui", "spaces", NULL);
         if (se) { g_free(app.search_engine); app.search_engine = se; }
-        if (home) { g_free(app.home); app.home = home; }
-        if (spaces) { g_free(app.space_spec); app.space_spec = spaces; }
+        if (home) {
+            if (!strcmp(home, "1mb:newtab")) {
+                g_free(home);
+                home = g_strdup("about:newtab");
+            }
+            g_free(app.home);
+            app.home = home;
+        }
+        if (spaces) {
+            char *fixed = replace_all(spaces, "#ff5c8a", "#ff7a4d");
+            g_free(spaces);
+            g_free(app.space_spec);
+            app.space_spec = fixed;
+        }
         app.saved_space = g_key_file_get_integer(kf, "ui", "active_space", NULL);
     }
     g_free(path);
@@ -282,6 +344,8 @@ static void apply_ui_theme(void) {
           "border-radius:9px;padding:6px 9px;font-size:20px;"
           "min-width:34px;min-height:34px;}"
           ".side-top button:hover{background:#2a2a32;color:#fff;}"
+          ".brand{color:#ffb08e;font-size:12px;font-weight:bold;}"
+          ".brand-dot{color:#ff7a4d;font-size:10px;}"
           ".topbar{background:#151519;padding:4px;}"
           ".topbar button{background:transparent;color:#c8c8d0;border:0;"
           "border-radius:9px;padding:6px 9px;font-size:20px;"
@@ -290,17 +354,17 @@ static void apply_ui_theme(void) {
           ".pin-row{padding:2px 0;}"
           ".pin-btn{background:#24242b;color:#cfcfd8;border-radius:17px;"
           "min-width:34px;min-height:34px;padding:0;font-weight:bold;font-size:14px;}"
-          ".pin-btn:hover{background:#30242c;color:#fff;}"
+          ".pin-btn:hover{background:#33221b;color:#fff;}"
           ".search-pill{background:#24242b;color:#9a9aa8;border:0;"
           "border-radius:18px;padding:11px 14px;font-size:14px;}"
           ".search-pill:hover{background:#2c2c35;color:#e8e8e8;}"
-          ".space-label{color:#ff9ecb;font-size:14px;font-weight:bold;}"
+          ".space-label{color:#ffb08e;font-size:14px;font-weight:bold;}"
           ".space-btn{background:transparent;border:0;border-radius:9px;padding:4px 8px;}"
           ".space-btn:hover{background:#24242b;}"
           ".space-name{font-size:14px;font-weight:bold;color:#e8e8e8;}"
           ".space-chev{color:#8a8a96;font-size:12px;}"
           ".tab-sub{font-size:10px;color:#777;}"
-          ".topbar button:checked{background:#30242c;color:#ff9ecb;}"
+          ".topbar button:checked{background:#33221b;color:#ffb08e;}"
           ".side-title{font-size:11px;font-weight:bold;"
           "color:#8a8a96;margin-bottom:2px;}"
           ".side-footer{background:#1b1b20;}"
@@ -311,14 +375,14 @@ static void apply_ui_theme(void) {
           "popover{background:#24242b;border-radius:14px;padding:2px;}"
           "entry{background:#2a2a32;color:#f2f2f2;"
           "border-radius:12px;padding:9px 13px;min-height:36px;font-size:14px;}"
-          ".favicon{background:#3a2a36;color:#ff9ecb;border-radius:15px;"
+          ".favicon{background:#3a241e;color:#ffb08e;border-radius:15px;"
           "font-weight:bold;font-size:14px;min-width:30px;min-height:30px;}"
           ".tab-close{background:transparent;color:#8a8a96;border:0;padding:0;"
           "opacity:0.45;font-size:16px;min-width:24px;min-height:24px;}"
           ".sidebar row{color:#d8d8d8;border-radius:9px;margin:3px 8px;}"
           ".sidebar row:hover{background:#26262e;}"
           ".sidebar row:hover .tab-close{opacity:1;}"
-          ".sidebar row:selected{background:#30242c;color:#fff;}"
+          ".sidebar row:selected{background:#33221b;color:#fff;}"
           ".floating-toggle{background:rgba(36,36,43,0.86);color:#d8d8d8;"
           "border:0;border-radius:18px;padding:7px 11px;font-size:20px;}"
           ".status{background:#151519;color:#777;font-size:11px;}"
@@ -331,6 +395,8 @@ static void apply_ui_theme(void) {
           "border-radius:9px;padding:6px 9px;font-size:20px;"
           "min-width:34px;min-height:34px;}"
           ".side-top button:hover{background:#eee3d7;color:#111;}"
+          ".brand{color:#b3471f;font-size:12px;font-weight:bold;}"
+          ".brand-dot{color:#d9622f;font-size:10px;}"
           ".topbar{background:#f4ece4;padding:4px;}"
           ".topbar button{background:transparent;color:#555;border:0;"
           "border-radius:9px;padding:6px 9px;font-size:20px;"
@@ -339,17 +405,17 @@ static void apply_ui_theme(void) {
           ".pin-row{padding:2px 0;}"
           ".pin-btn{background:#efe4d8;color:#555;border-radius:17px;"
           "min-width:34px;min-height:34px;padding:0;font-weight:bold;font-size:14px;}"
-          ".pin-btn:hover{background:#f3d7e4;color:#111;}"
+          ".pin-btn:hover{background:#f7d9c9;color:#111;}"
           ".search-pill{background:#efe4d8;color:#777;border:0;"
           "border-radius:18px;padding:11px 14px;font-size:14px;}"
           ".search-pill:hover{background:#e7d8c8;color:#222;}"
-          ".space-label{color:#a03060;font-size:14px;font-weight:bold;}"
+          ".space-label{color:#b3471f;font-size:14px;font-weight:bold;}"
           ".space-btn{background:transparent;border:0;border-radius:9px;padding:4px 8px;}"
           ".space-btn:hover{background:#efe3d8;}"
           ".space-name{font-size:14px;font-weight:bold;color:#222;}"
           ".space-chev{color:#888;font-size:12px;}"
           ".tab-sub{font-size:10px;color:#888;}"
-          ".topbar button:checked{background:#f3d7e4;color:#a03060;}"
+          ".topbar button:checked{background:#f7d9c9;color:#b3471f;}"
           ".side-title{font-size:11px;font-weight:bold;"
           "color:#888;margin-bottom:2px;}"
           ".side-footer{background:#fbf5ee;}"
@@ -360,19 +426,19 @@ static void apply_ui_theme(void) {
           "popover{background:#fffaf4;border-radius:14px;padding:2px;}"
           "entry{background:#fff;color:#111;"
           "border-radius:12px;padding:9px 13px;min-height:36px;font-size:14px;}"
-          ".favicon{background:#f3d7e4;color:#a03060;border-radius:15px;"
+          ".favicon{background:#f7d9c9;color:#b3471f;border-radius:15px;"
           "font-weight:bold;font-size:14px;min-width:30px;min-height:30px;}"
           ".tab-close{background:transparent;color:#888;border:0;padding:0;"
           "opacity:0.45;font-size:16px;min-width:24px;min-height:24px;}"
           ".sidebar row{color:#333;border-radius:9px;margin:3px 8px;}"
           ".sidebar row:hover{background:#efe3d8;}"
           ".sidebar row:hover .tab-close{opacity:1;}"
-          ".sidebar row:selected{background:#f3d7e4;color:#222;}"
+          ".sidebar row:selected{background:#f7d9c9;color:#222;}"
           ".floating-toggle{background:rgba(255,250,244,0.9);color:#555;"
           "border:0;border-radius:18px;padding:7px 11px;font-size:20px;}"
           ".status{background:#f4ece4;color:#888;font-size:11px;}"
           "notebook tab{background:#eee3d7;color:#333;padding:4px 10px;}"
-          "notebook tab:checked{background:#f3d7e4;color:#111;}";
+          "notebook tab:checked{background:#f7d9c9;color:#111;}";
 
     gtk_css_provider_load_from_data(app.css, css, -1, NULL);
 }
@@ -429,8 +495,8 @@ static void apply_page_css(Tab *t, WebKitWebView *v) {
     if (css->len) {
         char *b64 = g_base64_encode((const guchar *)css->str, css->len);
         char *js = g_strdup_printf(
-            "(function(){var s=document.getElementById('__1mb_style');"
-            "if(!s){s=document.createElement('style');s.id='__1mb_style';"
+            "(function(){var s=document.getElementById('__tern_style');"
+            "if(!s){s=document.createElement('style');s.id='__tern_style';"
             "(document.head||document.documentElement).appendChild(s);}"
             "s.textContent=atob('%s');})();", b64);
         webkit_web_view_evaluate_javascript(v, js, -1, NULL, NULL, NULL, NULL, NULL);
@@ -490,7 +556,7 @@ static const char *YT_BLOCK_JS =
     "})();";
 
 static const char *YT_SKIP_JS =
-    "(function(){if(window.__1mbYtSkip)return;window.__1mbYtSkip=true;"
+    "(function(){if(window.__ternYtSkip)return;window.__ternYtSkip=true;"
     "setInterval(function(){"
     "var p=document.querySelector('.ad-showing');"
     "var v=document.querySelector('video');"
@@ -555,7 +621,7 @@ static void on_filter_saved(GObject *source, GAsyncResult *res, gpointer data) {
 }
 
 static void adblock_init(void) {
-    char *dir = g_build_filename(g_get_user_cache_dir(), "1mb-webview", "filters", NULL);
+    char *dir = g_build_filename(g_get_user_cache_dir(), APP_SLUG, "filters", NULL);
     g_mkdir_with_parents(dir, 0700);
     WebKitUserContentFilterStore *store =
         webkit_user_content_filter_store_new(dir);
@@ -654,9 +720,11 @@ static Tab *tab_from_view(WebKitWebView *v) {
 
 static void update_window_title(Tab *t) {
     if (!app.window) return;
-    char *s = (t && t->title && *t->title)
-        ? g_strdup_printf("%s — 1MB WebView", t->title)
-        : g_strdup("1MB WebView");
+    char *s;
+    if (!t || is_newtab(t->url) || !t->title || !*t->title)
+        s = g_strdup(APP_NAME);
+    else
+        s = g_strdup_printf("%s — %s", t->title, APP_NAME);
     gtk_window_set_title(GTK_WINDOW(app.window), s);
     g_free(s);
 }
@@ -963,7 +1031,7 @@ static void space_update_button(void) {
     Space *s = g_ptr_array_index(app.spaces, app.active_space);
     if (app.space_dot) {
         char *markup = g_strdup_printf("<span foreground='%s'>●</span>",
-                                       s->color ? s->color : "#ff5c8a");
+                                       s->color ? s->color : "#ff7a4d");
         gtk_label_set_markup(GTK_LABEL(app.space_dot), markup);
         g_free(markup);
     }
@@ -1122,7 +1190,8 @@ static char *normalize_url(const char *input) {
     while (g_ascii_isspace(*input)) input++;
     if (!*input) return g_strdup("about:newtab");
 
-    if (!strcmp(input, "1mb:newtab") || !strcmp(input, "about:newtab"))
+    if (!strcmp(input, "tern:newtab") || !strcmp(input, "1mb:newtab") ||
+        !strcmp(input, "about:newtab"))
         return g_strdup("about:newtab");
 
     if (input[0] == ':' && run_command(input)) return NULL;
@@ -1168,20 +1237,36 @@ static char *normalize_url(const char *input) {
 }
 
 static const char *NEWTAB_HTML =
-    "<!doctype html><html><head><meta charset='utf-8'><title>New Tab</title>"
+    "<!doctype html><html><head><meta charset='utf-8'><title>Tern</title>"
     "<style>"
     "*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;"
-    "align-items:center;justify-content:center;background:#151519;color:#eee;"
-    "font-family:system-ui,sans-serif}main{width:min(640px,90vw)}h1{font-size:42px;"
-    "margin:0 0 6px}p{color:#9a9aa8;margin:0 0 22px}form{display:flex;gap:8px}"
-    "input{flex:1;padding:14px 18px;border-radius:12px;border:1px solid #33333d;"
-    "background:#202026;color:#fff;font-size:17px}button{padding:14px 20px;"
-    "border-radius:12px;border:0;background:#ff2d95;color:#fff;font-weight:bold;"
-    "font-size:16px;cursor:pointer}.links{display:flex;flex-wrap:wrap;gap:10px;"
-    "margin-top:26px}.links a{color:#cfcfd8;text-decoration:none;background:#202026;"
+    "align-items:center;justify-content:center;background:#151519;color:#f4efe6;"
+    "font-family:system-ui,sans-serif}main{width:min(680px,90vw)}"
+    ".brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}"
+    ".mark{width:34px;height:34px}.name{font-size:12px;font-weight:700;"
+    "letter-spacing:4px;color:#ffb08e}h1{font-size:56px;line-height:1.02;"
+    "margin:0 0 14px;letter-spacing:-1.8px;font-weight:700}p{color:#96a0a8;"
+    "margin:0 0 24px;font-size:16px;line-height:1.55;max-width:560px}"
+    "form{display:flex;gap:8px}input{flex:1;padding:14px 18px;border-radius:12px;"
+    "border:1px solid #33333d;background:#202026;color:#fff;font-size:17px;"
+    "outline:none}input:focus{border-color:#ff7a4d}"
+    "button{padding:14px 20px;border-radius:12px;border:0;background:#ff7a4d;"
+    "color:#1b120d;font-weight:700;font-size:16px;cursor:pointer}"
+    ".links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}"
+    ".links a{color:#cfcfd8;text-decoration:none;background:#202026;"
     "border:1px solid #30303a;padding:8px 12px;border-radius:10px;font-size:14px}"
-    "</style></head><body><main><h1>1MB WebView</h1>"
-    "<p>Search or type an address. Try !w, !gh, !yt, !g.</p>"
+    ".links a:hover{border-color:#ff7a4d;color:#fff}"
+    ".foot{margin-top:30px;color:#6f7880;font-size:12px;letter-spacing:.4px}"
+    "</style></head><body><main>"
+    "<div class='brand'>"
+    "<svg class='mark' viewBox='0 0 64 64' fill='none' stroke='#f4efe6' "
+    "stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'>"
+    "<path d='M5 29c12 0 21-6 27-18 6 12 15 18 27 18'/>"
+    "<path d='M32 11v25'/><path d='M32 36l-8 8M32 36l8 8'/></svg>"
+    "<span class='name'>TERN</span></div>"
+    "<h1>Small bird.<br>Big engine.</h1>"
+    "<p>A sub-100KB browser shell for Linux. Search or type an address.<br>"
+    "Try !w, !gh, !yt, !g.</p>"
     "<form onsubmit=\"location.href='%s'+"
     "encodeURIComponent(this.q.value);return false\">"
     "<input name='q' placeholder='Search the web' autofocus>"
@@ -1192,8 +1277,9 @@ static const char *NEWTAB_HTML =
     "<a href='https://en.wikipedia.org/'>Wikipedia</a>"
     "<a href='https://news.ycombinator.com/'>Hacker News</a>"
     "<a href='https://github.com/'>GitHub</a>"
-    "<a href='https://searchbrowser.app/'>Search Browser</a>"
-    "</div></main></body></html>";
+    "<a href='https://github.com/Rythamo8055/tern-browser'>Source</a>"
+    "</div><p class='foot'>WEBKITGTK 4.1 &nbsp;·&nbsp; LINUX &nbsp;·&nbsp; "
+    "SUB-100KB SHELL</p></main></body></html>";
 
 static void tab_load(Tab *t, const char *url) {
     if (!t) return;
@@ -1246,7 +1332,7 @@ static void on_load_changed(WebKitWebView *v, WebKitLoadEvent ev, gpointer data)
             if (v == t->view) {
                 apply_page_css(t, v);
                 maybe_youtube_adskip(t);
-                if (g_getenv("WEBVIEW_AUTOPLAY")) {
+                if (g_getenv("TERN_AUTOPLAY")) {
                     webkit_web_view_evaluate_javascript(v,
                         "var q=document.querySelector('video');"
                         "if(q){q.muted=true;q.play().catch(function(){});}",
@@ -1434,7 +1520,7 @@ static void on_hide(GtkButton *b, gpointer d) {
     static const char *HIDE_JS =
         "window.__hidePicker=function(){"
         "var h=null;function over(e){if(h)h.style.outline='';h=e.target;"
-        "h.style.outline='2px solid #ff2d95';}"
+        "h.style.outline='2px solid #ff7a4d';}"
         "function click(e){e.preventDefault();e.stopPropagation();"
         "var el=e.target;el.style.outline='';var sel=el.tagName.toLowerCase();"
         "if(el.id)sel+='#'+el.id;else if(el.className&&typeof el.className==='string')"
@@ -1691,7 +1777,7 @@ static void on_engine_changed(GtkComboBox *combo, gpointer data) {
 
 static void show_settings(void) {
     GtkWidget *dlg = gtk_dialog_new_with_buttons(
-        "Settings", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
+        "Tern Settings", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
         "Close", GTK_RESPONSE_CLOSE, NULL);
     GtkWidget *box = gtk_dialog_get_content_area(GTK_DIALOG(dlg));
     GtkWidget *grid = gtk_grid_new();
@@ -1737,6 +1823,33 @@ static void show_settings(void) {
     g_signal_connect(side, "toggled", G_CALLBACK(on_sidebar_toggled), NULL);
     g_signal_connect(engine, "changed", G_CALLBACK(on_engine_changed), NULL);
 
+    gtk_dialog_run(GTK_DIALOG(dlg));
+    gtk_widget_destroy(dlg);
+}
+
+static void show_about(void) {
+    GtkWidget *dlg = gtk_dialog_new_with_buttons(
+        "About Tern", GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
+        "Close", GTK_RESPONSE_CLOSE, NULL);
+    GtkWidget *box = gtk_dialog_get_content_area(GTK_DIALOG(dlg));
+    gtk_container_set_border_width(GTK_CONTAINER(box), 24);
+
+    GtkWidget *name = gtk_label_new(NULL);
+    gtk_label_set_markup(GTK_LABEL(name),
+                         "<span size='xx-large' weight='bold'>Tern</span>");
+    GtkWidget *tag = gtk_label_new("Small bird. Big engine.");
+    GtkWidget *desc = gtk_label_new(
+        "A sub-100KB browser shell for Linux.\n"
+        "Tabs, spaces, split view, reader and ad blocking.\n"
+        "Powered by the system WebKitGTK 4.1 engine.");
+    gtk_label_set_justify(GTK_LABEL(desc), GTK_JUSTIFY_CENTER);
+    gtk_label_set_xalign(GTK_LABEL(desc), 0.5f);
+    gtk_widget_set_margin_top(desc, 10);
+
+    gtk_box_pack_start(GTK_BOX(box), name, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), tag, FALSE, FALSE, 2);
+    gtk_box_pack_start(GTK_BOX(box), desc, FALSE, FALSE, 0);
+    gtk_widget_show_all(dlg);
     gtk_dialog_run(GTK_DIALOG(dlg));
     gtk_widget_destroy(dlg);
 }
@@ -1834,6 +1947,7 @@ static void on_history_clicked(GtkButton *b, gpointer d) { (void)b; (void)d; sho
 static void on_bookmarks_clicked(GtkButton *b, gpointer d) { (void)b; (void)d; show_bookmarks(); }
 static void on_downloads_clicked(GtkButton *b, gpointer d) { (void)b; (void)d; show_downloads(); }
 static void on_settings_clicked(GtkButton *b, gpointer d) { (void)b; (void)d; show_settings(); }
+static void on_about_clicked(GtkButton *b, gpointer d) { (void)b; (void)d; show_about(); }
 static void on_quit_clicked(GtkButton *b, gpointer d) { (void)b; (void)d; gtk_window_close(GTK_WINDOW(app.window)); }
 
 static void on_inspector(GtkButton *b, gpointer d) {
@@ -1872,7 +1986,7 @@ static void on_space_selected(GtkButton *button, gpointer data) {
 static void on_new_space(GtkButton *button, gpointer data) {
     (void)button; (void)data;
     static const char *colors[] = {
-        "#ff5c8a", "#6ec6ff", "#b28dff", "#8be28b", "#ffc36e"
+        "#ff7a4d", "#6ec6ff", "#b28dff", "#8be28b", "#ffc36e"
     };
     int n = app.spaces ? (int)app.spaces->len : 0;
     char name[32];
@@ -1965,6 +2079,7 @@ static void on_menu(GtkButton *button, gpointer data) {
         { "Toggle dark mode", G_CALLBACK(on_toggle_dark) },
         { "Toggle sidebar", G_CALLBACK(on_sidebar_toggle_btn) },
         { "Settings", G_CALLBACK(on_settings_clicked) },
+        { "About Tern", G_CALLBACK(on_about_clicked) },
         { "Quit", G_CALLBACK(on_quit_clicked) },
     };
 
@@ -1985,13 +2100,26 @@ static void on_menu(GtkButton *button, gpointer data) {
 /* UI                                                                 */
 /* ------------------------------------------------------------------ */
 
+static void set_window_icon(void) {
+    char *exe = g_file_read_link("/proc/self/exe", NULL);
+    if (!exe) return;
+    char *dir = g_path_get_dirname(exe);
+    char *path = g_build_filename(dir, "assets", "tern.svg", NULL);
+    if (g_file_test(path, G_FILE_TEST_EXISTS))
+        gtk_window_set_icon_from_file(GTK_WINDOW(app.window), path, NULL);
+    g_free(path);
+    g_free(dir);
+    g_free(exe);
+}
+
 static void activate(GtkApplication *gapp, gpointer data) {
     (void)data;
 
     app.downloads = gtk_list_store_new(2, G_TYPE_STRING, G_TYPE_STRING);
     app.window = gtk_application_window_new(gapp);
     gtk_window_set_default_size(GTK_WINDOW(app.window), 1280, 820);
-    gtk_window_set_title(GTK_WINDOW(app.window), "1MB WebView");
+    gtk_window_set_title(GTK_WINDOW(app.window), APP_NAME);
+    set_window_icon();
 
     GtkWidget *paned = gtk_paned_new(GTK_ORIENTATION_HORIZONTAL);
     gtk_container_add(GTK_CONTAINER(app.window), paned);
@@ -2005,12 +2133,21 @@ static void activate(GtkApplication *gapp, gpointer data) {
     gtk_style_context_add_class(gtk_widget_get_style_context(side), "sidebar");
     gtk_widget_set_size_request(side, 260, -1);
 
-    GtkWidget *side_top = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 2);
+    GtkWidget *side_top = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 4);
     gtk_style_context_add_class(gtk_widget_get_style_context(side_top), "side-top");
-    gtk_widget_set_margin_start(side_top, 8);
+    gtk_widget_set_margin_start(side_top, 10);
     gtk_widget_set_margin_end(side_top, 8);
     gtk_widget_set_margin_top(side_top, 8);
     gtk_widget_set_margin_bottom(side_top, 6);
+
+    GtkWidget *brand_dot = gtk_label_new("●");
+    gtk_style_context_add_class(gtk_widget_get_style_context(brand_dot),
+                                "brand-dot");
+    GtkWidget *brand = gtk_label_new(NULL);
+    gtk_label_set_markup(GTK_LABEL(brand),
+                         "<span letter_spacing='1200'>TERN</span>");
+    gtk_style_context_add_class(gtk_widget_get_style_context(brand), "brand");
+    gtk_widget_set_tooltip_text(brand, "Tern — small bird. Big engine.");
 
     GtkWidget *new_tab_btn = gtk_button_new_with_label("＋");
     app.sidebar_toggle = gtk_button_new_with_label("«");
@@ -2020,8 +2157,13 @@ static void activate(GtkApplication *gapp, gpointer data) {
     gtk_widget_set_size_request(new_tab_btn, 36, 36);
     gtk_widget_set_size_request(app.sidebar_toggle, 36, 36);
 
+    gtk_box_pack_start(GTK_BOX(side_top), brand_dot, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(side_top), brand, FALSE, FALSE, 0);
+    GtkWidget *side_spacer = gtk_label_new(NULL);
+    gtk_widget_set_hexpand(side_spacer, TRUE);
+    gtk_box_pack_start(GTK_BOX(side_top), side_spacer, TRUE, TRUE, 0);
     gtk_box_pack_start(GTK_BOX(side_top), new_tab_btn, FALSE, FALSE, 0);
-    gtk_box_pack_end(GTK_BOX(side_top), app.sidebar_toggle, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(side_top), app.sidebar_toggle, FALSE, FALSE, 0);
     gtk_box_pack_start(GTK_BOX(side), side_top, FALSE, FALSE, 0);
 
     app.search_btn = gtk_button_new_with_label("⌕   Search");
@@ -2196,13 +2338,13 @@ static void activate(GtkApplication *gapp, gpointer data) {
             if (!*items[i]) continue;
             gchar **kv = g_strsplit(items[i], "|", 2);
             if (kv[0] && *kv[0])
-                space_new(kv[0], (kv[1] && *kv[1]) ? kv[1] : "#ff5c8a");
+                space_new(kv[0], (kv[1] && *kv[1]) ? kv[1] : "#ff7a4d");
             g_strfreev(kv);
         }
         g_strfreev(items);
     }
     if (!app.spaces || app.spaces->len == 0)
-        space_new("Personal", "#ff5c8a");
+        space_new("Personal", "#ff7a4d");
     int start_space = app.saved_space;
     if (start_space < 0 || start_space >= (int)app.spaces->len) start_space = 0;
     app.active_space = start_space;
@@ -2278,10 +2420,10 @@ static void activate(GtkApplication *gapp, gpointer data) {
 
     space_switch(start_space);
 
-    if (g_getenv("WEBVIEW_ONTOP"))
+    if (g_getenv("TERN_ONTOP"))
         gtk_window_set_keep_above(GTK_WINDOW(app.window), TRUE);
 #ifdef GDK_WINDOWING_X11
-    if (g_getenv("WEBVIEW_PRINT_XID")) {
+    if (g_getenv("TERN_PRINT_XID")) {
         GdkWindow *gw = gtk_widget_get_window(app.window);
         if (gw) g_print("XID=%lu\n", (unsigned long)gdk_x11_window_get_xid(gw));
     }
@@ -2296,23 +2438,26 @@ static void activate(GtkApplication *gapp, gpointer data) {
         app.start_url = NULL;
     }
     gtk_window_present(GTK_WINDOW(app.window));
-    if (g_getenv("WEBVIEW_NEW_SPACE")) g_idle_add(new_space_idle, NULL);
-    if (g_getenv("WEBVIEW_CLOSE_TAB")) {
+    if (g_getenv("TERN_NEW_SPACE")) g_idle_add(new_space_idle, NULL);
+    if (g_getenv("TERN_CLOSE_TAB")) {
         tab_new("https://example.com/", FALSE);
         g_timeout_add(5000, close_tab_idle, NULL);
     }
-    if (g_getenv("WEBVIEW_SPLIT")) {
+    if (g_getenv("TERN_SPLIT")) {
         g_timeout_add(2500, split_idle, NULL);
-        if (g_getenv("WEBVIEW_SPLIT_OFF"))
+        if (g_getenv("TERN_SPLIT_OFF"))
             g_timeout_add(6000, split_off_idle, NULL);
     }
-    if (g_getenv("WEBVIEW_QUIT")) {
-        int ms = g_getenv("WEBVIEW_CLOSE_TAB") ? 7000 : 4000;
+    if (g_getenv("TERN_QUIT")) {
+        int ms = g_getenv("TERN_CLOSE_TAB") ? 7000 : 4000;
         g_timeout_add(ms, quit_idle, NULL);
     }
 }
 
 int main(int argc, char **argv) {
+    g_set_application_name(APP_NAME);
+    g_set_prgname(APP_SLUG);
+    migrate_legacy();
     settings_load();
     if (argc > 1) app.start_url = g_strdup(argv[1]);
     app.tabs = g_ptr_array_new();

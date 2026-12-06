@@ -30,7 +30,7 @@ static void eq(const char *got, const char *want, const char *what) {
 }
 
 int main(void) {
-    char *tmp = g_strdup_printf("/tmp/1mb-webview-unit-%d", (int)getpid());
+    char *tmp = g_strdup_printf("/tmp/tern-unit-%d", (int)getpid());
     g_mkdir_with_parents(tmp, 0700);
     g_setenv("XDG_DATA_HOME", tmp, TRUE);
     g_setenv("XDG_CONFIG_HOME", tmp, TRUE);
@@ -45,6 +45,7 @@ int main(void) {
     u = normalize_url("example.com"); eq(u, "https://example.com", "bare domain gets https"); g_free(u);
     u = normalize_url("https://example.com/a"); eq(u, "https://example.com/a", "https URL unchanged"); g_free(u);
     u = normalize_url("about:newtab"); eq(u, "about:newtab", "newtab URL unchanged"); g_free(u);
+    u = normalize_url("tern:newtab"); eq(u, "about:newtab", "tern:newtab alias"); g_free(u);
     u = normalize_url("!w Linux"); ok(u && strstr(u, "en.wikipedia.org") != NULL, "!w Wikipedia"); g_free(u);
     u = normalize_url("!gh gtk"); ok(u && strstr(u, "github.com") != NULL, "!gh GitHub"); g_free(u);
     u = normalize_url("!yt lofi"); ok(u && strstr(u, "youtube.com/results") != NULL, "!yt YouTube"); g_free(u);
@@ -56,6 +57,7 @@ int main(void) {
     eq(h, "example.com", "host extraction"); g_free(h);
     h = host_of("about:blank"); eq(h, "", "hostless URI"); g_free(h);
     ok(is_newtab("about:newtab"), "is_newtab true");
+    ok(is_newtab("tern:newtab"), "is_newtab tern alias");
     ok(!is_newtab("https://example.com"), "is_newtab false");
 
     /* Search engines */
@@ -97,7 +99,7 @@ int main(void) {
     app.active_space = 1;
     Space *s1 = g_new0(Space, 1);
     s1->name = g_strdup("Personal");
-    s1->color = g_strdup("#ff5c8a");
+    s1->color = g_strdup("#ff7a4d");
     Space *s2 = g_new0(Space, 1);
     s2->name = g_strdup("Work");
     s2->color = g_strdup("#6ec6ff");
@@ -108,7 +110,7 @@ int main(void) {
     g_free(app.space_spec);
     app.space_spec = NULL;
     settings_load();
-    ok(app.space_spec && strstr(app.space_spec, "Personal|#ff5c8a") &&
+    ok(app.space_spec && strstr(app.space_spec, "Personal|#ff7a4d") &&
        strstr(app.space_spec, "Work|#6ec6ff"), "settings round-trip spaces");
     eq(app.home, "https://example.com/", "settings round-trip home");
     ok(app.saved_space == 1, "settings round-trip active space");

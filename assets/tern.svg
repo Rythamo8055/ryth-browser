@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Tern">
+<rect width="64" height="64" rx="14" fill="#0f1418"/>
+<g transform="translate(0,0)" fill="none" stroke="#f4efe6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M5 29c12 0 21-6 27-18 6 12 15 18 27 18"/>
+  <path d="M32 11v25"/>
+  <path d="M32 36l-8 8M32 36l8 8"/>
+</g>
+<path d="M32 11l4-8 4 8z" transform="translate(0,0)" fill="#ff7a4d"/>
+</svg>

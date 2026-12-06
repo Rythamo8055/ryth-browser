@@ -6,13 +6,13 @@ Run everything:
 ./tests/run.sh
 ```
 
-That builds the app, then runs:
+That builds Tern, then runs:
 
 | File | What it covers |
 |---|---|
 | `smoke.sh` | Size <1,000,000 B, ELF/deps, fatal-GTK-warning startup/quit |
-| `test_unit.c` | 21 checks: URL/search shortcuts, engines, hosts, history, settings, spaces |
-| `e2e.sh` | 8 checks on isolated Xvfb: navigation, tabs, find, sidebar, split, Settings, quit |
+| `test_unit.c` | 23 checks: URL/search shortcuts, engines, hosts, history, settings, spaces |
+| `e2e.sh` | 9 checks on isolated Xvfb: start page, navigation, tabs, find, sidebar, split, Settings, quit |
 
 E2E needs the local `localhost/x11-e2e` image. Build it once:
 
@@ -25,8 +25,8 @@ podman rm -f xe2e
 ```
 
 `e2e.sh` starts its own Xvfb container on `:99` and removes it afterwards.
-Screenshots are written to `tests/artifacts/`.
+Screenshots are written to `tests/artifacts/`, including `e2e-newtab.png`.
 
 The unit test compiles against the same Fedora 45 WebKitGTK headers as the app.
-It uses `localhost/webview-builder` if present, otherwise a throwaway
-`fedora:45` container.
+It uses `localhost/tern-builder` if present, otherwise
+`localhost/webview-builder`, then a throwaway `fedora:45` container.
