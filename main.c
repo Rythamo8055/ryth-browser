@@ -2105,8 +2105,12 @@ static void set_window_icon(void) {
     if (!exe) return;
     char *dir = g_path_get_dirname(exe);
     char *path = g_build_filename(dir, "assets", "tern.svg", NULL);
+    if (!g_file_test(path, G_FILE_TEST_EXISTS)) {
+        g_free(path);
+        path = g_build_filename(dir, "tern.svg", NULL);
+    }
     if (g_file_test(path, G_FILE_TEST_EXISTS))
-        gtk_window_set_icon_from_file(GTK_WINDOW(app.window), path, NULL);
+        gtk_window_set_default_icon_from_file(path, NULL);
     g_free(path);
     g_free(dir);
     g_free(exe);
