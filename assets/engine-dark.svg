@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="312" viewBox="0 0 1000 312" role="img" aria-label="Tern architecture: a 69,984-byte shell on the shared WebKitGTK 4.1 engine, with no Chromium and no Electron">
+<style>
+    .draw{opacity:1;animation:soft 1.8s ease backwards}
+    .d1{animation-delay:.05s}.d2{animation-delay:.35s}
+    .flow{stroke-dasharray:7 7;animation:flow 1.7s linear infinite}
+    .fade{opacity:1;animation:fade .6s ease .7s backwards}
+    @keyframes soft{from{opacity:.72}to{opacity:1}}
+    @keyframes flow{to{stroke-dashoffset:-28}}
+    @keyframes fade{from{opacity:.72}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.flow{animation:none}.fade{animation:none;opacity:1}}
+    </style>
+<g transform="translate(0,12)">
+<text x="0" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="2.6" fill="#9aa4ac">SYSTEM MAP</text>
+<text x="1000" y="16" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="2" fill="#9aa4ac">FIG. 03</text>
+
+<rect x="48" y="94" width="220" height="112" rx="14" fill="#1b232a" stroke="#ff7a4d" class="draw d1"/>
+<text x="72" y="124" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" fill="#f4efe6">Tern</text>
+<text x="72" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#ff7a4d">69,984 B</text>
+<text x="72" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" letter-spacing="1.2" fill="#9aa4ac">C11 · GTK3 · UI</text>
+
+<path d="M268 150 C 340 150, 420 150, 520 150" fill="none" stroke="#263039" stroke-width="1"/>
+<path d="M268 150 C 340 150, 420 150, 520 150" fill="none" stroke="#ff7a4d" stroke-width="2" class="flow"/>
+<text x="394" y="134" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.6" fill="#9aa4ac">HTML · CSS · JS</text>
+<text x="394" y="170" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.6" fill="#9aa4ac">system runtime</text>
+
+<rect x="540" y="64" width="412" height="172" rx="86" fill="none" stroke="#263039" class="draw d2"/>
+<circle cx="746" cy="150" r="78" fill="none" stroke="#263039" opacity=".45"/>
+<circle cx="746" cy="150" r="54" fill="none" stroke="#263039" opacity=".3"/>
+<text x="746" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#f4efe6">WEBKITGTK 4.1</text>
+<text x="746" y="168" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.2" fill="#9aa4ac">SHARED ENGINE · ~97 MB</text>
+
+<g class="fade">
+  <text x="48" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="1.8" fill="#ff7a4d">0 B BUNDLED</text>
+  <text x="48" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#9aa4ac">NO CHROMIUM · NO ELECTRON</text>
+  <text x="540" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#9aa4ac">ONE ENGINE, ALREADY ON YOUR SYSTEM</text>
+</g>
+</g>
+</svg>
