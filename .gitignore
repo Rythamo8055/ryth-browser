@@ -1,0 +1,5 @@
+# Test binaries / sanitizer artifacts
+tests/test_unit
+tests/artifacts/
+asan-libs/
+webview-asan
