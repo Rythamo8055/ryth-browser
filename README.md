@@ -17,9 +17,9 @@
 
 </div>
 
-# Tern
+# Tern — a tiny Linux browser shell
 
-**A tiny, minimal Linux browser shell built on the system WebKitGTK engine.**
+**Small bird. Big engine. No Chromium. No Electron.**
 
 Tern is a compact browser for Linux with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
 
