@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=5">
-  <img src="assets/hero-light.svg?v=5" alt="Ryth Browser — a sub-100KB browser shell for Linux" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=6">
+  <img src="assets/hero-light.svg?v=6" alt="Ryth Browser — a sub-100KB browser shell for Linux" width="100%">
 </picture>
 
 <sub>
@@ -28,29 +28,31 @@ Ryth Browser is a tiny alternative to Chromium-based browsers and Electron apps 
 Ryth is the shortform; the tern stays as the mascot.
 
 <p align="center">
-  <img src="assets/screenshot.png?v=5" alt="Ryth Linux browser start page with sidebar tabs, spaces, search and a coral accent" width="100%">
+  <img src="assets/screenshot.png?v=6" alt="Ryth Linux browser start page with sidebar tabs, spaces, search and a coral accent" width="100%">
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg?v=5">
-    <img src="assets/features-light.svg?v=5" alt="Ryth features: tabs and spaces, split view, reader and ad blocking, 69,984 bytes" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg?v=6">
+    <img src="assets/features-light.svg?v=6" alt="Ryth features: tabs and spaces, split view, reader and ad blocking, 69,984 bytes" width="100%">
   </picture>
 </p>
 
 <p align="center"><b>Linux</b> · <b>GTK3</b> · <b>WebKitGTK 4.1</b> · <b>69,984 B</b> · <b>36 tests</b> · <b>0 bundled engines</b></p>
 
+**[Watch the 75-second feature tour →](https://github.com/Rythamo8055/ryth-browser/releases/download/v1.1.0/ryth-browser-demo.mp4)**
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-shell-dark.svg?v=5">
-    <img src="assets/section-shell-light.svg?v=5" alt="01 — The shell" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-shell-dark.svg?v=6">
+    <img src="assets/section-shell-light.svg?v=6" alt="01 — The shell" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/shell-dark.svg?v=5">
-    <img src="assets/shell-light.svg?v=5" alt="Ryth feature map: vertical tabs, spaces, split view, reader mode and ad blocking" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/shell-dark.svg?v=6">
+    <img src="assets/shell-light.svg?v=6" alt="Ryth feature map: vertical tabs, spaces, split view, reader mode and ad blocking" width="100%">
   </picture>
 </p>
 
@@ -68,15 +70,15 @@ Ryth is the shortform; the tern stays as the mascot.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-telemetry-dark.svg?v=5">
-    <img src="assets/section-telemetry-light.svg?v=5" alt="02 — Telemetry" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-telemetry-dark.svg?v=6">
+    <img src="assets/section-telemetry-light.svg?v=6" alt="02 — Telemetry" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=5">
-    <img src="assets/telemetry-light.svg?v=5" alt="Ryth telemetry: 69,984-byte binary, 36 tests, 2,490 lines of C, zero bundled engines" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/telemetry-dark.svg?v=6">
+    <img src="assets/telemetry-light.svg?v=6" alt="Ryth telemetry: 69,984-byte binary, 36 tests, 2,491 lines of C, zero bundled engines" width="100%">
   </picture>
 </p>
 
@@ -86,20 +88,20 @@ The numbers are part of the design:
 
 - **69,984 B** stripped binary — **69.98%** of the 100,000-byte budget, with **30,016 B** of headroom.
 - **36 tests** — 4 smoke, 23 unit, 9 end-to-end.
-- **2,490 lines of C** in one `main.c`; **333 lines of tests**.
+- **2,491 lines of C** in one `main.c`; **333 lines of tests**.
 - **0 bundled engines**, **0 Chromium**, **0 Electron**; **1 shared WebKitGTK 4.1** runtime.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-engine-dark.svg?v=5">
-    <img src="assets/section-engine-light.svg?v=5" alt="03 — The engine" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-engine-dark.svg?v=6">
+    <img src="assets/section-engine-light.svg?v=6" alt="03 — The engine" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/engine-dark.svg?v=5">
-    <img src="assets/engine-light.svg?v=5" alt="Ryth architecture: a 69,984-byte shell on the shared WebKitGTK 4.1 engine, with no Chromium and no Electron" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/engine-dark.svg?v=6">
+    <img src="assets/engine-light.svg?v=6" alt="Ryth architecture: a 69,984-byte shell on the shared WebKitGTK 4.1 engine, with no Chromium and no Electron" width="100%">
   </picture>
 </p>
 
@@ -113,8 +115,8 @@ The numbers are part of the design:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-flight-dark.svg?v=5">
-    <img src="assets/section-flight-light.svg?v=5" alt="04 — The flight path" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-flight-dark.svg?v=6">
+    <img src="assets/section-flight-light.svg?v=6" alt="04 — The flight path" width="100%">
   </picture>
 </p>
 
@@ -279,8 +281,8 @@ Issues and PRs are welcome. If Ryth is useful, a star helps more Linux users fin
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=5">
-    <img src="assets/footer-light.svg?v=5" alt="Ryth Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=6">
+    <img src="assets/footer-light.svg?v=6" alt="Ryth Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
   </picture>
 </p>
 

@@ -3,3 +3,4 @@ tests/test_unit
 tests/artifacts/
 asan-libs/
 ryth-asan
+assets/*.mp4

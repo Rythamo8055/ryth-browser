@@ -1588,13 +1588,13 @@ static gboolean on_find_key(GtkWidget *w, GdkEventKey *e, gpointer d) {
 /* ------------------------------------------------------------------ */
 
 static GtkWidget *make_list_dialog(const char *title, GtkWidget **out_view,
-                                   GtkListStore **out_store) {
+                                   GtkListStore **out_store, GtkListStore *store) {
     GtkWidget *dlg = gtk_dialog_new_with_buttons(
         title, GTK_WINDOW(app.window), GTK_DIALOG_MODAL,
         "Close", GTK_RESPONSE_CLOSE, NULL);
     gtk_window_set_default_size(GTK_WINDOW(dlg), 720, 480);
     GtkWidget *scroll = gtk_scrolled_window_new(NULL, NULL);
-    GtkListStore *store = gtk_list_store_new(2, G_TYPE_STRING, G_TYPE_STRING);
+    if (!store) store = gtk_list_store_new(2, G_TYPE_STRING, G_TYPE_STRING);
     GtkWidget *view = gtk_tree_view_new_with_model(GTK_TREE_MODEL(store));
     GtkCellRenderer *r = gtk_cell_renderer_text_new();
     gtk_tree_view_append_column(GTK_TREE_VIEW(view),
@@ -1629,8 +1629,8 @@ static void on_row_activated(GtkTreeView *view, GtkTreePath *path,
 }
 
 static void show_history(void) {
-    GtkWidget *view; GtkListStore *store;
-    GtkWidget *dlg = make_list_dialog("History", &view, &store);
+    GtkWidget *view; GtkListStore *store = NULL;
+    GtkWidget *dlg = make_list_dialog("History", &view, &store, NULL);
     char *path = data_file("history.tsv");
     char *data = NULL; gsize len = 0;
     if (g_file_get_contents(path, &data, &len, NULL)) {
@@ -1654,8 +1654,8 @@ static void show_history(void) {
 }
 
 static void show_bookmarks(void) {
-    GtkWidget *view; GtkListStore *store;
-    GtkWidget *dlg = make_list_dialog("Bookmarks", &view, &store);
+    GtkWidget *view; GtkListStore *store = NULL;
+    GtkWidget *dlg = make_list_dialog("Bookmarks", &view, &store, NULL);
     char *path = data_file("bookmarks.tsv");
     char *data = NULL; gsize len = 0;
     if (g_file_get_contents(path, &data, &len, NULL)) {
@@ -1728,7 +1728,8 @@ static void on_download_started(WebKitWebContext *ctx, WebKitDownload *d, gpoint
 static void show_downloads(void) {
     if (!app.downloads_dialog) {
         GtkWidget *view = NULL;
-        app.downloads_dialog = make_list_dialog("Downloads", &view, &app.downloads);
+        app.downloads_dialog = make_list_dialog("Downloads", &view,
+                                                &app.downloads, app.downloads);
     }
     gtk_widget_show_all(app.downloads_dialog);
     gtk_dialog_run(GTK_DIALOG(app.downloads_dialog));
