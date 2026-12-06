@@ -40,7 +40,8 @@ Ryth is the shortform; the tern stays as the mascot.
 
 <p align="center"><b>Linux</b> · <b>GTK3</b> · <b>WebKitGTK 4.1</b> · <b>69,984 B</b> · <b>36 tests</b> · <b>0 bundled engines</b></p>
 
-**[Watch the 75-second feature tour →](https://github.com/Rythamo8055/ryth-browser/releases/download/v1.1.0/ryth-browser-demo.mp4)**
+**[Watch the 75-second scored feature tour →](https://github.com/Rythamo8055/ryth-browser/releases/download/v1.1.0/ryth-browser-demo.mp4)**  
+<sub>Original ambient score · captioned · no third-party music</sub>
 
 <p align="center">
   <picture>
