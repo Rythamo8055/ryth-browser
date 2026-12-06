@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="150" viewBox="0 0 1000 150" role="img" aria-label="Tern Browser — small bird, big engine. A sub-100KB Linux browser shell.">
+<style>
+    .flow{stroke-dasharray:2 9;animation:flow 4.5s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-44}}
+    @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+    </style>
+<g transform="translate(0,10)">
+<text x="16" y="16" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" letter-spacing="2.4" fill="#6e6a62">TERN BROWSER</text>
+<text x="984" y="16" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="2" fill="#6e6a62">SMALL BIRD · BIG ENGINE</text>
+<path d="M0 70 C 50 58, 90 82, 140 70 S 240 58, 290 70 S 390 82, 440 70 S 540 58, 590 70 S 690 82, 740 70 S 840 58, 890 70 S 960 82, 1000 70" fill="none" stroke="#ddd2c4" stroke-width="1"/>
+<path class="flow" d="M0 70 C 50 58, 90 82, 140 70 S 240 58, 290 70 S 390 82, 440 70 S 540 58, 590 70 S 690 82, 740 70 S 840 58, 890 70 S 960 82, 1000 70" fill="none" stroke="#c24a20" stroke-width="1.5"/>
+<circle cx="990" cy="70" r="3" fill="#c24a20"/>
+<text x="16" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">LINUX · GTK3 · C11</text>
+<text x="984" y="122" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">WEBKITGTK 4.1 · 69,984 B</text>
+</g>
+</svg>

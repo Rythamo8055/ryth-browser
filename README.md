@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="Tern — a sub-100KB browser shell for Linux" width="100%">
+  <img src="assets/hero-light.svg" alt="Tern Browser — a sub-100KB browser shell for Linux" width="100%">
 </picture>
 
 <sub>
@@ -17,13 +17,13 @@
 
 </div>
 
-# Tern — a tiny Linux browser shell
+# Tern Browser — a tiny Linux browser shell
 
 **Small bird. Big engine. No Chromium. No Electron.**
 
-Tern is a minimal, lightweight Linux desktop browser with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
+Tern Browser is a minimal, lightweight Linux desktop browser with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
 
-Tern is a tiny alternative to Chromium-based browsers and Electron apps for Linux. The sidebar-first layout is inspired by Arc and Search Browser, without the bundled runtime.
+Tern Browser is a tiny alternative to Chromium-based browsers and Electron apps for Linux. The sidebar-first layout is inspired by Arc and Search Browser, without the bundled runtime.
 
 <p align="center">
   <img src="assets/screenshot.png" alt="Tern Linux browser start page with sidebar tabs, spaces, search and a coral accent" width="100%">
@@ -273,6 +273,13 @@ Tern adds almost no runtime of its own, but WebKitGTK still uses memory. It is a
 Issues and PRs are welcome. If Tern is useful, a star helps more Linux users find it.
 
 <sub>Upgrading from 1MB WebView? Tern copies the old config, history and bookmarks into `~/.config/tern` and `~/.local/share/tern` on first launch.</sub>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+    <img src="assets/footer-light.svg" alt="Tern Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
+  </picture>
+</p>
 
 <div align="center">
 <sub>Built by <a href="https://vishnuvardhanm.vercel.app">M Vishnu Vardhan / Rythamo</a></sub>

@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Tern
+Name=Tern Browser
 GenericName=Web Browser
 Comment=A tiny, minimal WebKitGTK browser shell for Linux
 Exec=tern %u

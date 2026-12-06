@@ -42,16 +42,35 @@ def bird(stroke, beak, transform="", stroke_width="4.5"):
 
 
 def hero(p):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Tern — a sub-100KB browser shell for Linux">
+    style = """
+    .trail{stroke-dasharray:2 9;animation:trail 3.2s linear infinite}
+    .spark{animation:spark 2.8s ease-in-out infinite}
+    @keyframes trail{to{stroke-dashoffset:-44}}
+    @keyframes spark{0%,100%{opacity:.55}50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.trail,.spark{animation:none}}
+    """
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Tern Browser — a sub-100KB browser shell for Linux">
+<style>{style}</style>
+<defs>
+  <linearGradient id="word-shimmer" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="{p['accent']}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{p['accent']}" stop-opacity=".9"/>
+    <stop offset="1" stop-color="{p['accent']}" stop-opacity="0"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="5.5s" repeatCount="indefinite"/>
+  </linearGradient>
+</defs>
 <rect width="1200" height="380" fill="{p['bg']}"/>
 <rect x="0" y="0" width="6" height="380" fill="{p['accent']}"/>
-<text x="64" y="68" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="2.6" fill="{p['muted']}">TERN / LINUX</text>
-<text x="64" y="176" font-family="{FONT}" font-size="104" font-weight="700" letter-spacing="-5" fill="{p['ink']}">Tern</text>
-<text x="64" y="224" font-family="{FONT}" font-size="28" font-weight="600" fill="{p['accent']}">Small bird. Big engine.</text>
-<text x="64" y="258" font-family="{FONT}" font-size="17" fill="{p['muted']}">A sub-100KB browser shell. The engine is already on your system.</text>
-<text x="64" y="282" font-family="{FONT}" font-size="17" fill="{p['muted']}">Tabs, spaces, split view, reader, ad blocking — no bundled Chromium.</text>
-<line x1="64" y1="318" x2="1136" y2="318" stroke="{p['line']}" stroke-width="1"/>
-<text x="64" y="348" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="2" fill="{p['muted']}">WEBKITGTK 4.1   ·   GTK3   ·   C11   ·   {SIZE_TEXT}</text>
+<text x="64" y="68" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="2.6" fill="{p['muted']}">TERN BROWSER / LINUX</text>
+<text x="64" y="168" font-family="{FONT}" font-size="82" font-weight="700" letter-spacing="-3.5" fill="{p['ink']}">Tern <tspan fill="{p['accent']}">Browser</tspan></text>
+<text x="64" y="168" font-family="{FONT}" font-size="82" font-weight="700" letter-spacing="-3.5" fill="url(#word-shimmer)" opacity=".65">Tern Browser</text>
+<path class="trail" d="M64 194 C 112 182, 152 206, 200 194 S 288 182, 336 194 S 424 206, 472 194 S 560 182, 608 194 S 660 206, 700 194" fill="none" stroke="{p['accent']}" stroke-width="2" stroke-linecap="round"/>
+<circle class="spark" cx="700" cy="194" r="3.2" fill="{p['accent']}"/>
+<text x="64" y="230" font-family="{FONT}" font-size="28" font-weight="600" fill="{p['accent']}">Small bird. Big engine.</text>
+<text x="64" y="264" font-family="{FONT}" font-size="17" fill="{p['muted']}">A sub-100KB browser shell. The engine is already on your system.</text>
+<text x="64" y="288" font-family="{FONT}" font-size="17" fill="{p['muted']}">Tabs, spaces, split view, reader, ad blocking — no bundled Chromium.</text>
+<line x1="64" y1="316" x2="1136" y2="316" stroke="{p['line']}" stroke-width="1"/>
+<text x="64" y="346" font-family="{FONT}" font-size="11" font-weight="700" letter-spacing="2" fill="{p['muted']}">WEBKITGTK 4.1   ·   GTK3   ·   C11   ·   {SIZE_TEXT}</text>
 <g transform="translate(800,70)">
   <rect x="0" y="0" width="336" height="240" rx="16" fill="{p['card']}" stroke="{p['line']}"/>
   <rect x="0" y="0" width="336" height="34" rx="16" fill="{p['soft']}"/>
@@ -115,9 +134,9 @@ def section(p, num, title):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="52" viewBox="0 0 1000 52" role="img" aria-label="{num} — {title}">
 <text x="0" y="14" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="2.4" fill="{p['accent']}">{num}</text>
 <text x="38" y="14" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="2.4" fill="{p['ink']}">{title}</text>
-<text x="1000" y="14" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="2.2" fill="{p['muted']}">TERN / LINUX</text>
-<line x1="0" y1="32" x2="1000" y2="32" stroke="{p['line']}" stroke-width="1"/>
-<line x1="0" y1="32" x2="112" y2="32" stroke="{p['accent']}" stroke-width="2"/>
+<text x="1000" y="14" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="2.2" fill="{p['muted']}">TERN BROWSER / LINUX</text>
+<path d="M0 32 C 64 29, 128 35, 192 32 S 320 29, 384 32 S 512 35, 576 32 S 704 29, 768 32 S 896 35, 960 32 S 992 29, 1000 32" fill="none" stroke="{p['line']}" stroke-width="1"/>
+<path d="M0 32 C 28 29, 56 35, 84 32 S 104 29, 112 32" fill="none" stroke="{p['accent']}" stroke-width="2"/>
 </svg>
 '''
 
@@ -328,11 +347,33 @@ def engine(p):
 '''
 
 
+def footer(p):
+    wave = "M0 70 C 50 58, 90 82, 140 70 S 240 58, 290 70 S 390 82, 440 70 S 540 58, 590 70 S 690 82, 740 70 S 840 58, 890 70 S 960 82, 1000 70"
+    style = """
+    .flow{stroke-dasharray:2 9;animation:flow 4.5s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-44}}
+    @media (prefers-reduced-motion:reduce){.flow{animation:none}}
+    """
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="150" viewBox="0 0 1000 150" role="img" aria-label="Tern Browser — small bird, big engine. A sub-100KB Linux browser shell.">
+<style>{style}</style>
+<g transform="translate(0,10)">
+<text x="16" y="16" font-family="{MONO}" font-size="10" font-weight="700" letter-spacing="2.4" fill="{p['muted']}">TERN BROWSER</text>
+<text x="984" y="16" text-anchor="end" font-family="{MONO}" font-size="9" letter-spacing="2" fill="{p['muted']}">SMALL BIRD · BIG ENGINE</text>
+<path d="{wave}" fill="none" stroke="{p['line']}" stroke-width="1"/>
+<path class="flow" d="{wave}" fill="none" stroke="{p['accent']}" stroke-width="1.5"/>
+<circle cx="990" cy="70" r="3" fill="{p['accent']}"/>
+<text x="16" y="122" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{p['muted']}">LINUX · GTK3 · C11</text>
+<text x="984" y="122" text-anchor="end" font-family="{MONO}" font-size="8" letter-spacing="1.4" fill="{p['muted']}">WEBKITGTK 4.1 · 69,984 B</text>
+</g>
+</svg>
+'''
+
+
 def social():
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Tern — a sub-100KB Linux browser shell on WebKitGTK">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Tern Browser — a sub-100KB Linux browser shell on WebKitGTK">
 <rect width="1280" height="640" fill="#0f1418"/>
 <rect x="0" y="0" width="8" height="640" fill="#ff7a4d"/>
-<text x="80" y="100" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="4" fill="#9aa4ac">TERN / LINUX</text>
+<text x="80" y="100" font-family="{MONO}" font-size="13" font-weight="700" letter-spacing="4" fill="#9aa4ac">TERN BROWSER / LINUX</text>
 <text x="76" y="280" font-family="{FONT}" font-size="160" font-weight="700" letter-spacing="-7" fill="#f4efe6">Tern</text>
 <text x="80" y="340" font-family="{FONT}" font-size="38" font-weight="600" fill="#ff7a4d">Small bird. Big engine.</text>
 <text x="80" y="392" font-family="{FONT}" font-size="20" fill="#9aa4ac">A sub-100KB browser shell on the system WebKitGTK engine.</text>
@@ -373,6 +414,7 @@ for name, palette in (("light", LIGHT), ("dark", DARK)):
     (OUT / f"shell-{name}.svg").write_text(shell(palette))
     (OUT / f"telemetry-{name}.svg").write_text(telemetry(palette))
     (OUT / f"engine-{name}.svg").write_text(engine(palette))
+    (OUT / f"footer-{name}.svg").write_text(footer(palette))
     for slug, num, title in sections:
         (OUT / f"section-{slug}-{name}.svg").write_text(section(palette, num, title))
 

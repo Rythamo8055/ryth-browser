@@ -1,13 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Tern — a sub-100KB browser shell for Linux">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="Tern Browser — a sub-100KB browser shell for Linux">
+<style>
+    .trail{stroke-dasharray:2 9;animation:trail 3.2s linear infinite}
+    .spark{animation:spark 2.8s ease-in-out infinite}
+    @keyframes trail{to{stroke-dashoffset:-44}}
+    @keyframes spark{0%,100%{opacity:.55}50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.trail,.spark{animation:none}}
+    </style>
+<defs>
+  <linearGradient id="word-shimmer" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#c24a20" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#c24a20" stop-opacity=".9"/>
+    <stop offset="1" stop-color="#c24a20" stop-opacity="0"/>
+    <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="5.5s" repeatCount="indefinite"/>
+  </linearGradient>
+</defs>
 <rect width="1200" height="380" fill="#f7f2e9"/>
 <rect x="0" y="0" width="6" height="380" fill="#c24a20"/>
-<text x="64" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.6" fill="#6e6a62">TERN / LINUX</text>
-<text x="64" y="176" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="104" font-weight="700" letter-spacing="-5" fill="#12171c">Tern</text>
-<text x="64" y="224" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="600" fill="#c24a20">Small bird. Big engine.</text>
-<text x="64" y="258" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#6e6a62">A sub-100KB browser shell. The engine is already on your system.</text>
-<text x="64" y="282" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#6e6a62">Tabs, spaces, split view, reader, ad blocking — no bundled Chromium.</text>
-<line x1="64" y1="318" x2="1136" y2="318" stroke="#ddd2c4" stroke-width="1"/>
-<text x="64" y="348" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#6e6a62">WEBKITGTK 4.1   ·   GTK3   ·   C11   ·   69,984 B</text>
+<text x="64" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.6" fill="#6e6a62">TERN BROWSER / LINUX</text>
+<text x="64" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-3.5" fill="#12171c">Tern <tspan fill="#c24a20">Browser</tspan></text>
+<text x="64" y="168" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-3.5" fill="url(#word-shimmer)" opacity=".65">Tern Browser</text>
+<path class="trail" d="M64 194 C 112 182, 152 206, 200 194 S 288 182, 336 194 S 424 206, 472 194 S 560 182, 608 194 S 660 206, 700 194" fill="none" stroke="#c24a20" stroke-width="2" stroke-linecap="round"/>
+<circle class="spark" cx="700" cy="194" r="3.2" fill="#c24a20"/>
+<text x="64" y="230" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="600" fill="#c24a20">Small bird. Big engine.</text>
+<text x="64" y="264" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#6e6a62">A sub-100KB browser shell. The engine is already on your system.</text>
+<text x="64" y="288" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#6e6a62">Tabs, spaces, split view, reader, ad blocking — no bundled Chromium.</text>
+<line x1="64" y1="316" x2="1136" y2="316" stroke="#ddd2c4" stroke-width="1"/>
+<text x="64" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#6e6a62">WEBKITGTK 4.1   ·   GTK3   ·   C11   ·   69,984 B</text>
 <g transform="translate(800,70)">
   <rect x="0" y="0" width="336" height="240" rx="16" fill="#fcf8f2" stroke="#ddd2c4"/>
   <rect x="0" y="0" width="336" height="34" rx="16" fill="#efe4d6"/>
