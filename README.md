@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" alt="Tern Browser — a sub-100KB browser shell for Linux" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=2">
+  <img src="assets/hero-light.svg?v=2" alt="Tern Browser — a sub-100KB browser shell for Linux" width="100%">
 </picture>
 
 <sub>
@@ -40,8 +40,8 @@ Tern Browser is a tiny alternative to Chromium-based browsers and Electron apps 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-shell-dark.svg">
-    <img src="assets/section-shell-light.svg" alt="01 — The shell" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-shell-dark.svg?v=2">
+    <img src="assets/section-shell-light.svg?v=2" alt="01 — The shell" width="100%">
   </picture>
 </p>
 
@@ -66,8 +66,8 @@ Tern Browser is a tiny alternative to Chromium-based browsers and Electron apps 
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-telemetry-dark.svg">
-    <img src="assets/section-telemetry-light.svg" alt="02 — Telemetry" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-telemetry-dark.svg?v=2">
+    <img src="assets/section-telemetry-light.svg?v=2" alt="02 — Telemetry" width="100%">
   </picture>
 </p>
 
@@ -89,8 +89,8 @@ The numbers are part of the design:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-engine-dark.svg">
-    <img src="assets/section-engine-light.svg" alt="03 — The engine" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-engine-dark.svg?v=2">
+    <img src="assets/section-engine-light.svg?v=2" alt="03 — The engine" width="100%">
   </picture>
 </p>
 
@@ -111,8 +111,8 @@ The numbers are part of the design:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/section-flight-dark.svg">
-    <img src="assets/section-flight-light.svg" alt="04 — The flight path" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/section-flight-dark.svg?v=2">
+    <img src="assets/section-flight-light.svg?v=2" alt="04 — The flight path" width="100%">
   </picture>
 </p>
 
@@ -276,8 +276,8 @@ Issues and PRs are welcome. If Tern is useful, a star helps more Linux users fin
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
-    <img src="assets/footer-light.svg" alt="Tern Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg?v=2">
+    <img src="assets/footer-light.svg?v=2" alt="Tern Browser — small bird, big engine. A sub-100KB Linux browser shell." width="100%">
   </picture>
 </p>
 
