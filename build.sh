@@ -9,8 +9,6 @@ IMAGE="${TERN_BUILD_IMAGE:-}"
 if [ -z "$IMAGE" ]; then
   if podman image exists localhost/tern-builder; then
     IMAGE=localhost/tern-builder
-  elif podman image exists localhost/webview-builder; then
-    IMAGE=localhost/webview-builder
   else
     IMAGE=fedora:45
   fi

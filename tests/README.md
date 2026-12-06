@@ -28,5 +28,5 @@ podman rm -f xe2e
 Screenshots are written to `tests/artifacts/`, including `e2e-newtab.png`.
 
 The unit test compiles against the same Fedora 45 WebKitGTK headers as the app.
-It uses `localhost/tern-builder` if present, otherwise
-`localhost/webview-builder`, then a throwaway `fedora:45` container.
+It uses `localhost/tern-builder` if present, otherwise a throwaway `fedora:45`
+container.

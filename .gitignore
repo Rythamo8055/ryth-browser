@@ -3,4 +3,3 @@ tests/test_unit
 tests/artifacts/
 asan-libs/
 tern-asan
-webview-asan

@@ -15,7 +15,6 @@ say "smoke"
 
 say "unit"
 IMAGE=localhost/tern-builder
-podman image exists "$IMAGE" >/dev/null 2>&1 || IMAGE=localhost/webview-builder
 podman image exists "$IMAGE" >/dev/null 2>&1 || IMAGE=fedora:45
 podman run --rm --userns=keep-id -v "$PWD:/w:Z" -w /w "$IMAGE" \
     bash -c 'if ! command -v gcc >/dev/null 2>&1; then
