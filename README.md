@@ -1,8 +1,43 @@
-# 1MB WebView (Linux)
+<div align="center">
 
-A tiny Search/Arc-style browser shell for Linux. The executable is **~66KB**;
-the engine is the system **WebKitGTK 4.1**, so this is a 100KB-class app, not a
-standalone 100KB browser engine.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="1MB WebView — a 65KB browser shell for Linux" width="100%">
+</picture>
+
+<sub>
+<a href="https://github.com/Rythamo8055/1mb-webview">Repository</a>
+&nbsp;·&nbsp;
+<a href="https://github.com/Rythamo8055/1mb-webview/releases/tag/v1.0.0">Release</a>
+&nbsp;·&nbsp;
+<a href="tests/README.md">Tests</a>
+&nbsp;·&nbsp;
+<a href="https://webkitgtk.org/">WebKitGTK</a>
+</sub>
+
+</div>
+
+## What it is
+
+A compact browser shell for Linux. Tabs, spaces, split view, reader mode, find,
+history, bookmarks, downloads, private tabs and ad blocking — in a
+**65,720-byte** C/GTK application.
+
+It uses the **WebKitGTK 4.1** engine already installed on the system, so the
+engine stays out of the binary. No Electron, no bundled Chromium, no runtime.
+
+<p align="center">
+  <img src="assets/screenshot.png" alt="1MB WebView with sidebar tabs, slim address bar and start page" width="100%">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/features-dark.svg">
+    <img src="assets/features-light.svg" alt="Tabs and spaces, split view, reader and ad blocking, 65,720 bytes" width="100%">
+  </picture>
+</p>
+
+## Run
 
 ```bash
 git clone https://github.com/Rythamo8055/1mb-webview.git
@@ -10,139 +45,38 @@ cd 1mb-webview
 ./run.sh
 ```
 
-The layout is sidebar-first: tabs, pins, spaces and actions live in the rail;
-a slim always-visible address bar keeps navigation obvious.
+`./run.sh` opens YouTube. Pass any start page:
 
-## Features
+```bash
+./run.sh https://example.com
+```
 
-- Sidebar-first layout with letter avatars, close buttons, a pins row,
-  a Personal space label, and a footer for History / Bookmarks / Downloads /
-  Settings
-- Slim top address bar with back / forward / reload / home and menu
-- Real spaces: each space has its own tab set; add and switch spaces from the sidebar, and space names/colors persist across launches
-- Dark interface + dark-page injection
-- Split view: a visible toggle opens two live 50/50 panes
-- Ad-block shield in the top bar; request/cosmetic blocking plus YouTube player-response pruning
-- Reading mode
-- Find on page
-- History, bookmarks, downloads
-- Private tabs (ephemeral WebKit context)
-- Search-engine picker: DuckDuckGo, Google, Bing, Brave Search, Startpage
-- New-tab page with search and shortcuts
-- Address-bar shortcuts: `!w`, `!gh`, `!yt`, `!g`, `!ddg`
-- Address commands: `:history`, `:bookmarks`, `:downloads`, `:settings`,
-  `:dark`, `:light`, `:newtab`, `:private`, `:quit`
-- HTTPS-first URL entry, reopen-closed-tab, tab audio indicator
-- Web inspector, page zoom per site (stored in `site-rules.ini`)
-- WebKit content blocker (network + cosmetic)
-- YouTube player-response scriptlet: removes ad placements before the player
-  reads them, and hides sponsored cards
-- Optional external `~/.config/1mb-webview/adblock.json` for a full
-  WebKit-format filter list
+Requires WebKitGTK 4.1 and GTK3. The build headers come from `./build.sh`
+(Fedora 45 container).
 
 ## Tests
+
+| Smoke | Unit | E2E |
+|:---:|:---:|:---:|
+| **4** | **21** | **8** |
 
 ```bash
 ./tests/run.sh
 ```
 
-- **Smoke:** binary size < 1,000,000 B, ELF/deps resolve, fatal-GTK-warning startup/quit.
-- **Unit:** 21 checks for URL normalization, `!w`/`!gh`/`!yt`/`!g`, search engines, host parsing, history, settings and space persistence.
-- **E2E:** 8 checks on an isolated Xvfb display — navigation, new tab, close tab, find, sidebar, split view, Settings dialog, graceful quit.
+Covers size/deps/startup, URL and search shortcuts, engines, history, settings
+and space persistence, then navigation, tabs, find, sidebar, split view,
+Settings and graceful quit on an isolated Xvfb display. See
+[`tests/README.md`](tests/README.md).
 
-The E2E runner needs the local `localhost/x11-e2e` image (xdotool + Xvfb); it starts and removes its own Xvfb container. Setup details are in [tests/README.md](tests/README.md).
+## Limits
 
-## What it is not
+- **The engine is shared.** `libwebkit2gtk-4.1.so.0` is ~97MB installed; the
+  65KB is this UI and logic.
+- **Ads are best-effort.** WebKit request/cosmetic filters plus a YouTube
+  player-response scriptlet. Not uBlock Origin; stitched video ads can remain.
+- **Linux/GTK3 only.** No Chrome extensions, no macOS-only services.
 
-- **Not uBlock Origin.** WebKitGTK has no Chrome/Firefox extension APIs. uBO is
-  megabytes of code plus constantly updated filter lists, and even it fights
-  YouTube changes. Our blocker is a WebKit content blocker plus a YouTube
-  scriptlet; it will not catch every stitched ad.
-- **Not a standalone browser engine.** `libwebkit2gtk-4.1.so.0` is ~97MB
-  installed. The 66KB is our UI and logic only.
-- **No Chrome extensions, no macOS-only features** (Touch ID, Keychain,
-  iCloud/Handoff, Passkeys, self-updates).
-
-## Build
-
-The host has the WebKitGTK 4.1 runtime and GStreamer codecs, but not the dev
-headers. The build runs in a Fedora 45 container:
-
-```bash
-./build.sh
-```
-
-The script uses the cached `localhost/webview-builder` image when available,
-otherwise installs the toolchain in a throwaway `fedora:45` container.
-
-## Run
-
-```bash
-./run.sh
-./run.sh https://www.youtube.com/
-./run.sh "https://www.youtube.com/watch?v=VIDEO_ID"
-```
-
-`./run.sh` launches the v2 build. The old single-view 30KB build is kept as
-`webview-v1` and `main_v1.c`.
-
-Useful:
-
-```bash
-# focus the running window (Wayland)
-gdbus call --session --dest io.rythamo.webview \
-  --object-path /io/rythamo/webview \
-  --method org.gtk.Application.Activate "{}"
-
-# X11 capture/debug
-GDK_BACKEND=x11 WEBVIEW_PRINT_XID=1 ./webview
-GDK_BACKEND=x11 WEBVIEW_ONTOP=1 ./webview
-```
-
-If WebKit’s sandbox fails in your environment:
-
-```bash
-WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1 ./run.sh
-```
-
-## Keyboard
-
-| Keys | Action |
-|---|---|
-| `Ctrl+T` | New tab |
-| `Ctrl+Shift+T` | Reopen closed tab |
-| `Ctrl+W` | Close tab |
-| `Ctrl+L` | Focus address bar |
-| `Ctrl+R` | Reload |
-| `Ctrl+F` | Find |
-| `Ctrl+D` | Bookmark |
-| `Ctrl+H` | History |
-| `Ctrl+B` | Bookmarks |
-| `Ctrl+J` | Downloads |
-| `Alt+Left/Right` | Back / forward |
-| `F11` | Fullscreen |
-
-## Ad blocking, honestly
-
-The app blocks common ad/tracker requests and hides common YouTube sponsored
-cards. It also prunes `adPlacements` / `playerAds` / `adSlots` from YouTube’s
-player response at document start. That is a real blocker, not just a skipper.
-
-It is still best-effort:
-
-- server-side stitched ads (SSAI) cannot be removed by a client-side request
-  filter;
-- YouTube changes its DOM/player regularly;
-- a full uBO-class filter engine does not fit in this shell.
-
-For guaranteed ad-free YouTube, use the **YouTube (ad-free)** link on the new
-tab page (Invidious), Firefox + uBlock Origin, or a network-level blocker.
-
-## Size
-
-| | |
-|---|---:|
-| `webview` (this app) | **65,720 B** |
-| WebKitGTK runtime | ~97 MB installed |
-| GTK3 | ~24 MB |
-| GStreamer codecs | already installed |
+<div align="center">
+<sub>Built by <a href="https://vishnuvardhanm.vercel.app">M Vishnu Vardhan / Rythamo</a></sub>
+</div>
