@@ -21,9 +21,9 @@
 
 **Small bird. Big engine. No Chromium. No Electron.**
 
-Tern is a compact browser for Linux with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
+Tern is a minimal, lightweight Linux desktop browser with tabs, spaces, split view, reader mode, find, history, bookmarks, downloads, private tabs and ad blocking — in a **69,984-byte** C/GTK application. It uses the **WebKitGTK 4.1** engine already installed on your system. No Chromium, no Electron, no bundled runtime.
 
-Tern is a tiny alternative to Chromium-based browsers and Electron apps for Linux.
+Tern is a tiny alternative to Chromium-based browsers and Electron apps for Linux. The sidebar-first layout is inspired by Arc and Search Browser, without the bundled runtime.
 
 <p align="center">
   <img src="assets/screenshot.png" alt="Tern Linux browser start page with sidebar tabs, spaces, search and a coral accent" width="100%">
@@ -54,13 +54,13 @@ Tern is a tiny alternative to Chromium-based browsers and Electron apps for Linu
 
 ## Features
 
-- **Sidebar-first tabbed browsing** — vertical tabs, pins and real spaces with per-space tab sets.
-- **Split view** — two live pages side by side.
-- **Reader mode + find** — clean articles and in-page search.
+- **Sidebar-first tabbed browsing** — vertical tabs, pins and real spaces (workspaces) with per-space tab sets.
+- **Split view** — two live pages side by side for split-screen browsing.
+- **Reader mode + find** — clean article view and in-page search.
 - **History, bookmarks and downloads** — stored locally.
-- **Private tabs** — ephemeral WebKit sessions.
+- **Private tabs** — ephemeral private browsing sessions.
 - **Search engine picker** — DuckDuckGo, Google, Bing, Brave Search and Startpage.
-- **Ad blocking** — WebKit request/cosmetic filters plus YouTube player-response pruning.
+- **Ad blocking** — a built-in ad blocker with WebKit request/cosmetic filters plus YouTube player-response pruning.
 - **Keyboard-first** — shortcuts and address commands.
 - **Dark UI** — dark interface and dark-page mode.
 
@@ -231,7 +231,11 @@ Address shortcuts: `!w` Wikipedia, `!gh` GitHub, `!yt` YouTube, `!g` Google, `!d
 
 ### Is Tern a Chromium browser?
 
-No. Tern is a C/GTK3 shell on the system **WebKitGTK 4.1** engine. It does not bundle Chromium or Electron.
+No. Tern is a C/GTK3 shell on the system **WebKitGTK 4.1** engine. It does not bundle Chromium or Electron. If you want a lightweight Chrome alternative on Linux without a bundled engine, Tern is aimed at that gap.
+
+### Is Tern an Arc browser alternative?
+
+It shares the sidebar-first layout, spaces and split view, but Tern is a Linux-only C/GTK shell on WebKitGTK — not a Chromium-based Arc clone.
 
 ### Why is the binary only 69,984 bytes?
 
