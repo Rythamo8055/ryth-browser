@@ -124,6 +124,7 @@ static void on_history_clicked(GtkButton *b, gpointer d);
 static void on_bookmarks_clicked(GtkButton *b, gpointer d);
 static void on_downloads_clicked(GtkButton *b, gpointer d);
 static void on_settings_clicked(GtkButton *b, gpointer d);
+static void on_reader(GtkButton *b, gpointer d);
 
 /* ------------------------------------------------------------------ */
 /* paths and small helpers                                            */
@@ -1177,6 +1178,7 @@ static gboolean run_command(const char *cmd) {
     if (!strcmp(cmd, ":bookmarks")) { show_bookmarks(); return TRUE; }
     if (!strcmp(cmd, ":downloads")) { show_downloads(); return TRUE; }
     if (!strcmp(cmd, ":settings")) { show_settings(); return TRUE; }
+    if (!strcmp(cmd, ":reader")) { on_reader(NULL, NULL); return TRUE; }
     if (!strcmp(cmd, ":dark")) {
         app.dark_ui = TRUE; app.dark_pages = TRUE;
         apply_ui_theme(); settings_save();
@@ -1456,11 +1458,6 @@ static void load_active(const char *input) {
     }
 }
 
-static void on_url_activate(GtkEntry *e, gpointer d) {
-    (void)d;
-    load_active(gtk_entry_get_text(e));
-}
-
 static gboolean on_address_key(GtkWidget *w, GdkEventKey *e, gpointer d) {
     (void)d;
     if (e->keyval == GDK_KEY_Return || e->keyval == GDK_KEY_KP_Enter) {
@@ -1510,7 +1507,9 @@ static void on_pin_clicked(GtkButton *b, gpointer data) {
 static void on_reader(GtkButton *b, gpointer d) {
     (void)b; (void)d;
     Tab *t = app.active;
-    if (!t || !t->view) return;
+    if (!t) return;
+    WebKitWebView *v = app.active_view ? app.active_view : t->view;
+    if (!v) return;
     static const char *READER_JS =
         "window.__reader=function(){"
         "if(window.__readerOn){document.body.innerHTML=window.__readerOld;"
@@ -1529,7 +1528,7 @@ static void on_reader(GtkButton *b, gpointer d) {
         "color:#222;background:#fff}#__reader img{max-width:100%;height:auto}#__reader h1,"
         "#__reader h2{line-height:1.2}';document.head.appendChild(s);"
         "window.__readerOn=true;};window.__reader();";
-    webkit_web_view_evaluate_javascript(t->view, READER_JS, -1, NULL, NULL, NULL, NULL, NULL);
+    webkit_web_view_evaluate_javascript(v, READER_JS, -1, NULL, NULL, NULL, NULL, NULL);
 }
 
 static void on_hide(GtkButton *b, gpointer d) {
@@ -2413,8 +2412,6 @@ static void activate(GtkApplication *gapp, gpointer data) {
     g_signal_connect(app.shield_btn, "toggled",
                      G_CALLBACK(on_shield_toggled), NULL);
     g_signal_connect(home_btn, "clicked", G_CALLBACK(on_home), NULL);
-    g_signal_connect(app.url_entry, "activate",
-                     G_CALLBACK(on_url_activate), NULL);
     g_signal_connect(app.url_entry, "key-press-event",
                      G_CALLBACK(on_address_key), NULL);
     g_signal_connect(app.find_entry, "search-changed",

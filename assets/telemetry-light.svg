@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="342" viewBox="0 0 1000 342" role="img" aria-label="Ryth telemetry: 69,984 B binary size, 36 tests, 2,493 lines of C, zero bundled engines">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="342" viewBox="0 0 1000 342" role="img" aria-label="Ryth telemetry: 69,984 B binary size, 36 tests, 2,490 lines of C, zero bundled engines">
 <style>
     .bar{animation:pulse 2.6s ease-in-out .3s infinite alternate}
     .vbar{animation:pulse 2.6s ease-in-out infinite alternate}
@@ -46,7 +46,7 @@
 <text x="558" y="282" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.2" fill="#6e6a62">E2E</text>
 
 <text x="720" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" letter-spacing="2.2" fill="#6e6a62">FOOTPRINT</text>
-<g class="rise r1"><text x="720" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="32" font-weight="700" fill="#12171c">2,493</text><text x="720" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">LINES OF C</text></g>
+<g class="rise r1"><text x="720" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="32" font-weight="700" fill="#12171c">2,490</text><text x="720" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">LINES OF C</text></g>
 <g class="rise r2"><text x="860" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="32" font-weight="700" fill="#c24a20">0</text><text x="860" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">BUNDLED ENGINES</text></g>
 <g class="rise r3"><text x="720" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="32" font-weight="700" fill="#12171c">1</text><text x="720" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">SHARED ENGINE</text></g>
 <g class="rise r4"><text x="860" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="32" font-weight="700" fill="#12171c">36</text><text x="860" y="226" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="8" letter-spacing="1.4" fill="#6e6a62">TESTS PASSING</text></g>
